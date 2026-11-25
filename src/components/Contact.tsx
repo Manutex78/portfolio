@@ -1,25 +1,14 @@
-import { useEffect, useState } from "react";
-import { EMAIL, TIME_ZONE } from "../data/content";
+import { useEffect, useState, type FormEvent } from "react";
+import { EMAIL } from "../data/content";
 import { SOCIALS } from "../data/socials";
+import { useLocalTime } from "../hooks/useClock";
 import { useI18n } from "../i18n/LanguageContext";
 import { Rich } from "../i18n/Rich";
 
 // The time in Portugal, ticking over on the minute
 function LocalTime() {
-  const { t, locale } = useI18n();
-  const [now, setNow] = useState(() => new Date());
-
-  useEffect(() => {
-    let timer: ReturnType<typeof setTimeout>;
-    const tick = () => {
-      setNow(new Date());
-      timer = setTimeout(tick, 60_000 - (Date.now() % 60_000));
-    };
-    timer = setTimeout(tick, 60_000 - (Date.now() % 60_000));
-    return () => clearTimeout(timer);
-  }, []);
-
-  const time = new Intl.DateTimeFormat(locale, { timeZone: TIME_ZONE, hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(now);
+  const { t } = useI18n();
+  const time = useLocalTime();
   return (
     <p className="local-time">
       <i className="fa-regular fa-clock" aria-hidden="true" />
@@ -39,6 +28,18 @@ export function Contact() {
     const timer = setTimeout(() => setCopied(false), 2000);
     return () => clearTimeout(timer);
   }, [copied]);
+
+  // There's no server behind the form yet: submitting opens the visitor's mail app with the message filled in
+  const send = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const name = String(data.get("name") ?? "").trim();
+    const from = String(data.get("email") ?? "").trim();
+    const message = String(data.get("message") ?? "").trim();
+    const subject = encodeURIComponent(t("contact.subject", { name }));
+    const body = encodeURIComponent(`${message}\n\n${name}\n${from}`);
+    location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+  };
 
   const copyEmail = async () => {
     try {
@@ -60,9 +61,24 @@ export function Contact() {
         </div>
 
         <div className="contact-side">
-          <a className="btn btn-primary" href={`mailto:${EMAIL}`}>
-            <i className="fa-solid fa-envelope" aria-hidden="true" /> {t("contact.email")}
-          </a>
+          <form className="contact-form" onSubmit={send}>
+            <label className="field">
+              <span>{t("contact.name")}</span>
+              <input name="name" type="text" autoComplete="name" required placeholder={t("contact.namePlaceholder")} />
+            </label>
+            <label className="field">
+              <span>{t("contact.emailLabel")}</span>
+              <input name="email" type="email" autoComplete="email" required placeholder={t("contact.emailPlaceholder")} />
+            </label>
+            <label className="field">
+              <span>{t("contact.message")}</span>
+              <textarea name="message" required placeholder={t("contact.messagePlaceholder")} />
+            </label>
+            <button type="submit" className="btn btn-primary">
+              <i className="fa-solid fa-paper-plane" aria-hidden="true" /> {t("contact.send")}
+            </button>
+          </form>
+          <p className="contact-or">{t("contact.or")}</p>
           <button type="button" className="btn btn-ghost copy-btn" onClick={copyEmail} title={t("contact.copyLabel")}>
             <i className={`fa-solid ${copied ? "fa-check" : "fa-copy"}`} aria-hidden="true" />
             <span aria-live="polite">{copied ? t("contact.copied") : EMAIL}</span>

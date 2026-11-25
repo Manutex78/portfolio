@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { CV_URL } from "../data/content";
 import { useI18n } from "../i18n/LanguageContext";
 import { LOCALE, type Lang } from "../i18n/types";
 import type { UIKey } from "../i18n/ui";
@@ -37,7 +38,8 @@ function LanguageSwitch() {
 export function Header({ sections, activeId }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const { t, lang } = useI18n();
+  const { t, l, lang } = useI18n();
+  const cvHref = CV_URL ? l(CV_URL) : null;
   const navRef = useRef<HTMLElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
 
@@ -77,7 +79,10 @@ export function Header({ sections, activeId }: HeaderProps) {
   return (
     <header className={`site-header${scrolled ? " scrolled" : ""}`}>
       <a className="brand" href="#top">
-        manuel<span className="brand-dot">.</span>dev
+        <img src="logo-mark-dark.svg" alt="" width={40} height={40} />
+        <span>
+          manuel<span className="brand-dot">.</span>dev
+        </span>
       </a>
 
       <nav className={`nav${menuOpen ? " open" : ""}`} id="nav" ref={navRef} aria-label={t("nav.label")}>
@@ -96,6 +101,11 @@ export function Header({ sections, activeId }: HeaderProps) {
       </nav>
 
       <div className="header-actions">
+        {cvHref && (
+          <a className="btn btn-primary btn-sm" href={cvHref} target="_blank" rel="noopener noreferrer">
+            {t("header.cv")}
+          </a>
+        )}
         <LanguageSwitch />
         <button
           className="icon-btn menu-btn"

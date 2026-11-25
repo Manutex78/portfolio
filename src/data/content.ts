@@ -25,6 +25,11 @@ export const WHATSAPP_NUMBER: string | null = null;
 // Your picture for the About section: put the file in /public. Until it exists, no picture is shown
 export const PHOTO = "photo.jpg";
 
+// Your CV, one file per language (put the PDFs in /public). The "See my CV" button in the header
+// is hidden while this is null
+export const CV_URL: Localized | null = null;
+// e.g. { en: "cv/manuel-teixeira-cv-en.pdf", pt: "cv/manuel-teixeira-cv-pt.pdf" }
+
 // The contact section shows the current time here, so people know when you're awake
 export const TIME_ZONE = "Europe/Lisbon";
 
@@ -140,6 +145,32 @@ export const missions: Mission[] = [
 export type Category = "fullstack" | "web" | "games" | "desktop" | "mobile" | "python";
 export type Badge = "Fork" | "Archived";
 
+// Extra detail for a project's own page. Every field is optional: a section of the page
+// only shows when its field is filled in, so nothing is ever shown as an empty placeholder.
+export interface ProjectDetails {
+  /** One line under the title */
+  subtitle?: Text;
+  /** Who built it, e.g. "Group of three" */
+  team?: Text;
+  /** Which problem it solves and for whom */
+  problem?: Text;
+  /** What you built yourself */
+  role?: Text;
+  /** What each technology does here, by tech name (names from `tech`) */
+  techRoles?: Record<string, Text>;
+  /** The pieces of the system in order, left to right; `main` marks the centrepiece */
+  architecture?: { name: string; note?: string; main?: boolean }[];
+  /** A line under the architecture strip */
+  architectureNote?: Text;
+  highlights?: { title: Text; text: Text }[];
+  /** Image files in /public, e.g. "projects/modo-1.png" */
+  screenshots?: string[];
+  /** Show the live site in an embedded frame (only for sites that allow being embedded) */
+  preview?: boolean;
+  /** Challenges, trade-offs, what you'd do differently */
+  learned?: { title: Text; text: Text }[];
+}
+
 export interface Project {
   title: string;
   description: Text;
@@ -159,8 +190,12 @@ export interface Project {
   stars?: number;
   updatedAt?: string;
   badges?: Badge[];
-  /** Pinned to the top and shown larger */
+  /** Pinned to the top */
   featured?: boolean;
+  /** Academic year it was built in, e.g. "2025/26"; shown as a tag */
+  year?: string;
+  /** Content for the project's own page */
+  details?: ProjectDetails;
 }
 
 // Curated details for repos you want to present in a specific way: the real
@@ -179,6 +214,34 @@ export const curatedProjects: Project[] = [
     tech: ["Node.js", "Express", "Sequelize", "MySQL", "Python", "Vue 3"],
     category: "fullstack",
     featured: true,
+    year: "2025/26",
+    details: {
+      subtitle: { en: "A sustainable habit tracker with a full back-end.", pt: "Um gestor de hábitos sustentáveis com back-end completo." },
+      team: { en: "Group of three", pt: "Grupo de três" },
+      techRoles: {
+        "Node.js": { en: "Runtime for the REST API", pt: "Ambiente de execução da API REST" },
+        Express: { en: "REST routes and server logic", pt: "Rotas REST e lógica de servidor" },
+        Sequelize: { en: "Models over the MySQL schema", pt: "Modelos sobre o esquema MySQL" },
+        MySQL: { en: "Relational database", pt: "Base de dados relacional" },
+        Python: { en: "Generator that seeds the database with realistic data", pt: "Gerador que preenche a base de dados com dados realistas" },
+        "Vue 3": { en: "Front-end with charts and avatar decorations", pt: "Front-end com gráficos e decorações de avatar" },
+      },
+      architecture: [
+        { name: "Vue 3 front-end", note: "charts · avatars" },
+        { name: "Express REST API", note: "Node.js", main: true },
+        { name: "Sequelize models", note: "ORM" },
+        { name: "MySQL", note: "schema" },
+      ],
+      architectureNote: {
+        en: "+ Python generator → seeds the MySQL database with realistic data",
+        pt: "+ Gerador em Python → preenche a base de dados MySQL com dados realistas",
+      },
+      highlights: [
+        { title: { en: "Charts", pt: "Gráficos" }, text: { en: "Habit progress shown with charts in the Vue front-end.", pt: "O progresso dos hábitos é mostrado com gráficos no front-end em Vue." } },
+        { title: { en: "Avatar decorations", pt: "Decorações de avatar" }, text: { en: "Users customise their avatar with decorations.", pt: "Os utilizadores personalizam o avatar com decorações." } },
+        { title: { en: "Realistic seed data", pt: "Dados de teste realistas" }, text: { en: "A Python generator fills the database with realistic data.", pt: "Um gerador em Python preenche a base de dados com dados realistas." } },
+      ],
+    },
   },
   {
     repo: "GrupoMML/ProjetoAED",
@@ -215,6 +278,7 @@ export const curatedProjects: Project[] = [
     logo: "projects/teachme.png",
     tech: ["JavaScript", "Bootstrap", "A-Frame", "AR.js"],
     category: "web",
+    year: "2024/25",
   },
   {
     repo: "GrupoMML/Campus-Compass",
@@ -227,6 +291,7 @@ export const curatedProjects: Project[] = [
     logo: "projects/campus-compass.png",
     tech: ["HTML", "CSS", "JavaScript"],
     category: "web",
+    year: "2024/25",
   },
   {
     repo: "snowman-cg",
@@ -238,6 +303,7 @@ export const curatedProjects: Project[] = [
     icon: "fa-solid fa-snowman",
     tech: ["Three.js", "JavaScript", "WebGL"],
     category: "games",
+    year: "2025/26",
   },
 ];
 
