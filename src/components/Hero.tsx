@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { AVAILABILITY, FULL_NAME, skills } from "../data/content";
 import { SOCIALS } from "../data/socials";
+import { useLocalTime } from "../hooks/useClock";
 import { useI18n } from "../i18n/LanguageContext";
 import { TechLogo } from "./TechLogo";
 
@@ -15,12 +16,14 @@ function JsonLeaf({ value }: { value: string | boolean }) {
 // The profile written out as the response of a REST endpoint: the kind of thing this developer builds
 function ApiCard() {
   const { t } = useI18n();
+  const time = useLocalTime();
   const profile: [string, JsonValue][] = [
     ["name", FULL_NAME],
     ["role", t("hero.role")],
     ["stack", skills.find((s) => s.main)?.items ?? []],
     ["studying", t("fact.studyingValue")],
     ["location", "Portugal"],
+    ["localTime", time],
     ["languages", ["pt", "en"]],
     ["available", AVAILABILITY !== null],
   ];

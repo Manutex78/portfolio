@@ -1,0 +1,4 @@
+- Edit content such as name, links, skills, missions and projects in `src/data/content.ts`.
+- Write language-dependent text as `{ en: ..., pt: ... }` and keep shared names as plain strings.
+- Write styles as plain CSS in `src/styles.css`.
+- Put the About picture in `/public`.

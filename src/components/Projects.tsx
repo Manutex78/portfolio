@@ -1,5 +1,5 @@
 import { useDeferredValue, useMemo, useState } from "react";
-import type { Category, Project } from "../data/content";
+import { GITHUB_USER, type Category, type Project } from "../data/content";
 import type { LoadStatus } from "../hooks/useGithubProjects";
 import { useI18n } from "../i18n/LanguageContext";
 import type { UIKey } from "../i18n/ui";
@@ -175,14 +175,19 @@ export function Projects({ projects, status, error, retry }: ProjectsProps) {
             )
           )}
 
-          {filtered.length > PAGE_SIZE && (
-            <div className="show-more">
-              <button type="button" className="btn btn-ghost" onClick={() => setShowAll((s) => !s)}>
-                {showAll ? t("projects.showFewer") : t("projects.showAll", { n: filtered.length })}
-                <i className={`fa-solid ${showAll ? "fa-chevron-up" : "fa-chevron-down"}`} aria-hidden="true" />
-              </button>
-            </div>
-          )}
+          <div className="projects-foot">
+            <a className="link-more" href={`https://github.com/${GITHUB_USER}?tab=repositories`} target="_blank" rel="noopener noreferrer">
+              {t("projects.viewAll")}
+            </a>
+            {filtered.length > PAGE_SIZE && (
+              <div className="show-more">
+                <button type="button" className="btn btn-ghost" onClick={() => setShowAll((s) => !s)}>
+                  {showAll ? t("projects.showFewer") : t("projects.showAll", { n: filtered.length })}
+                  <i className={`fa-solid ${showAll ? "fa-chevron-up" : "fa-chevron-down"}`} aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
         </>
       )}
     </section>

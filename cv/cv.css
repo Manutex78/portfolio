@@ -1,0 +1,36 @@
+/* One column, real text, no tables or images: readable by people and by ATS parsers. */
+@page { size: A4; margin: 11mm 14mm; }
+
+body {
+  font: 9.6pt/1.35 "Segoe UI", Arial, sans-serif;
+  color: #1a1a1a;
+  margin: 0;
+}
+
+h1 { font-size: 22pt; margin: 0; letter-spacing: 0.5px; }
+.role { font-size: 11.5pt; color: #2f5d8a; margin: 2px 0 4px; font-weight: 600; }
+.contact { margin: 0; font-size: 9pt; }
+a { color: inherit; text-decoration: none; }
+
+h2 {
+  font-size: 10.5pt;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #2f5d8a;
+  border-bottom: 1px solid #c9d6e3;
+  padding-bottom: 2px;
+  margin: 9px 0 4px;
+}
+
+h3 { font-size: 10pt; margin: 4px 0 1px; display: flex; justify-content: space-between; gap: 12px; }
+.meta { font-weight: 400; color: #555; white-space: nowrap; }
+.stack { margin: 0; font-style: italic; color: #444; font-size: 9pt; }
+
+p { margin: 0 0 2px; }
+ul { margin: 2px 0 0; padding-left: 16px; }
+li { margin-bottom: 1px; }
+.skills { list-style: none; padding: 0; }
+
+article { break-inside: avoid; }
+
+.other { margin-top: 6px; font-size: 9.5pt; }
