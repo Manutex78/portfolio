@@ -20,9 +20,6 @@ export const LOGOS = {
   Vite: "vitejs",
   npm: "npm",
   Vitest: "vitest",
-  Vercel: "vercel",
-  Flutter: "flutter",
-  Dart: "dart",
 } as const;
 
 export type Tech = keyof typeof LOGOS;
