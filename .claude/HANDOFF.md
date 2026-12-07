@@ -9,7 +9,7 @@ Natixis Porto: [Python & React/Angular Developer | IT CIB](https://jobs.smartrec
 
 Gaps still open, in priority order:
 1. **Build one project:** FastAPI + PostgreSQL/pgvector + React/TS + pytest + Docker + GitHub Actions + a small RAG feature. Covers Python API, tests/TDD, CI/CD, AI ("Major Asset"). Then add it to `content.ts` and the CV.
-2. Deploy the portfolio and put its URL in the CV header and LinkedIn.
+2. ~~Deploy~~ Done 2026-12-07: live at https://manuel-teixeira.vercel.app (Vercel project `manuel-teixeira`, team `manuels-projects-87e24362`, auto-deploys `main`, previews per PR). URL is on the CV + Figma CVs. Still to do: add it to LinkedIn.
 3. Add tests to this repo (Vitest on `mergeProjects`), then Vitest can go back on the skills list.
 4. Raise English toward B2/C1 (a certificate helps).
 
@@ -47,4 +47,4 @@ npm run build      # tsc -b && vite build -> dist/
 6. Consider adding Vitest for a few tests (for example `mergeProjects` in `src/lib/github.ts`). Tests stand out to reviewers.
 
 ## Open questions / blockers
-- Deploy target? `vite.config.ts` uses `base: "./"`, which suits GitHub Pages. Vercel would also work.
+- Deploy: Vercel (decided 2026-12-07). CI = GitHub Actions (`.github/workflows/ci.yml`); next: protect `main` so the CI check is required.
