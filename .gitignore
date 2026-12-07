@@ -3,3 +3,10 @@ dist
 .claude
 CLAUDE.md
 tsconfig.tsbuildinfo
+
+# Python
+.env
+.venv
+__pycache__/
+.pytest_cache/
+.ruff_cache/
