@@ -17,7 +17,7 @@ export const GITHUB_USER = "Manutex78";
 export const LINKEDIN_URL: string | null = "https://www.linkedin.com/in/manutex/";
 
 // Instagram username (without the @); set to null to hide the button
-export const INSTAGRAM_USER: string | null = "_7manu8_";
+export const INSTAGRAM_USER: string | null = null;
 
 // WhatsApp number in international format, digits only (e.g. "351912345678"); set to null to hide the button
 export const WHATSAPP_NUMBER: string | null = null;
@@ -27,17 +27,17 @@ export const PHOTO = "photo.jpg";
 
 // Your CV, one file per language (put the PDFs in /public). The "See my CV" button in the header
 // is hidden while this is null
-export const CV_URL: Localized | null = null;
-// e.g. { en: "cv/manuel-teixeira-cv-en.pdf", pt: "cv/manuel-teixeira-cv-pt.pdf" }
+// Source HTML lives in /cv; re-render the PDFs after editing it (see .claude/HANDOFF.md)
+export const CV_URL: Localized | null = { en: "cv/manuel-teixeira-cv-en.pdf", pt: "cv/manuel-teixeira-cv-pt.pdf" };
 
 // The contact section shows the current time here, so people know when you're awake
 export const TIME_ZONE = "Europe/Lisbon";
 
 // Shown above the name in the hero and in the About facts; set to null to hide it
 export const AVAILABILITY: Localized | null = {
-  // U+2011 non-breaking hyphens keep "back-end" on one line
-  en: "Available for back‑end internships & freelance",
-  pt: "Disponível para estágios e freelance em back‑end",
+  // U+2011 non-breaking hyphens keep "full-stack" on one line
+  en: "Open to full‑stack internships & trainee roles (Python · React)",
+  pt: "Disponível para estágios e traineeships full‑stack (Python · React)",
 };
 
 export interface SkillGroup {
@@ -53,36 +53,30 @@ export interface SkillGroup {
   learning?: boolean;
 }
 
-// Grouped from what the projects below actually use; back-end leads.
+// Only what the projects below actually use: each group says where.
 export const skills: SkillGroup[] = [
   {
     title: { en: "Back-end & data", pt: "Back-end e dados" },
     icon: "fa-solid fa-server",
-    items: ["Node.js", "Express", "Sequelize", "MySQL", "Python"],
+    items: ["Python", "Node.js", "Express", "Sequelize", "MySQL"],
     usedIn: ["Modo", "GameON!"],
     main: true,
   },
   {
-    title: { en: "Languages", pt: "Linguagens" },
-    icon: "fa-solid fa-code",
-    items: ["JavaScript", "TypeScript", "Python", "HTML", "CSS"],
-  },
-  {
     title: "Front-end",
     icon: "fa-solid fa-layer-group",
-    items: ["Vue 3", "React", "Bootstrap", "Chart.js"],
-    usedIn: ["Modo", "TeachMe"],
+    items: ["React", "TypeScript", "Vue 3", "Chart.js", "Bootstrap"],
+    usedIn: ["Portfolio", "Modo"],
+  },
+  {
+    title: { en: "Languages", pt: "Linguagens" },
+    icon: "fa-solid fa-code",
+    items: ["Python", "JavaScript", "TypeScript", "HTML", "CSS"],
   },
   {
     title: { en: "Tools", pt: "Ferramentas" },
     icon: "fa-solid fa-screwdriver-wrench",
-    items: ["Git", "GitHub", "VS Code", "Vite", "npm", "Vitest", "Vercel"],
-  },
-  {
-    title: { en: "Currently learning", pt: "A aprender" },
-    icon: "fa-solid fa-user-astronaut",
-    items: ["TypeScript", "React", "Flutter", "Dart"],
-    learning: true,
+    items: ["Git", "GitHub", "VS Code", "Vite", "npm"],
   },
 ];
 
@@ -104,8 +98,8 @@ export const missions: Mission[] = [
     org: "Pingo Doce",
     kind: "work",
     description: {
-      en: "Part-time role alongside my degree: customer service, quality control of fresh produce, FIFO stock rotation, goods receiving and in-store price updates, in compliance with HACCP food-safety standards.",
-      pt: "Funções a tempo parcial, em paralelo com a licenciatura: atendimento ao cliente, controlo de qualidade de frescos, rotação de stock (FIFO), receção de mercadorias e atualização de preços em loja, em cumprimento das normas de segurança alimentar HACCP.",
+      en: "Part-time job alongside my degree: customer service and stock management in a team working to daily deadlines.",
+      pt: "Trabalho a tempo parcial em paralelo com a licenciatura: atendimento ao cliente e gestão de stock, numa equipa com prazos diários.",
     },
   },
   {
@@ -114,8 +108,8 @@ export const missions: Mission[] = [
     org: { en: "FMAD (formerly ESMAD) · UTP", pt: "FMAD (antiga ESMAD) · UTP" },
     kind: "education",
     description: {
-      en: "Bachelor's degree in web technologies and development, currently in progress.",
-      pt: "Licenciatura em tecnologias e desenvolvimento web, atualmente em curso.",
+      en: "Expected 2027. Full-stack web development: REST APIs, relational and NoSQL databases, front-end frameworks and team projects.",
+      pt: "Conclusão prevista em 2027. Desenvolvimento web full-stack: APIs REST, bases de dados relacionais e NoSQL, frameworks de front-end e projetos em equipa.",
     },
   },
   {
@@ -206,8 +200,8 @@ export const curatedProjects: Project[] = [
     repo: "PII-Modo",
     title: "Modo",
     description: {
-      en: "A sustainable habit tracker with a full back-end: a REST API in Node.js and Express, Sequelize models over a MySQL schema, and a Python generator that seeds the database with realistic data. A Vue front-end with charts and avatar decorations sits on top. Built with two colleagues.",
-      pt: "Um gestor de hábitos sustentáveis com back-end completo: API REST em Node.js e Express, modelos Sequelize sobre um esquema MySQL e um gerador em Python que preenche a base de dados com dados realistas. Por cima, um front-end em Vue com gráficos e decorações de avatar. Desenvolvido com dois colegas.",
+      en: "A sustainable habit tracker. I designed the MySQL schema and Sequelize models, built the Express REST API, and connected the Vue front-end to it with charts of each user's progress. Team of three.",
+      pt: "Um gestor de hábitos sustentáveis. Desenhei o esquema MySQL e os modelos Sequelize, desenvolvi a API REST em Express e liguei o front-end em Vue à API, com gráficos do progresso de cada utilizador. Equipa de três.",
     },
     icon: "fa-solid fa-seedling",
     logo: "projects/modo.png",
@@ -218,12 +212,20 @@ export const curatedProjects: Project[] = [
     details: {
       subtitle: { en: "A sustainable habit tracker with a full back-end.", pt: "Um gestor de hábitos sustentáveis com back-end completo." },
       team: { en: "Group of three", pt: "Grupo de três" },
+      problem: {
+        en: "People who want to live more sustainably rarely keep new habits: there's no easy way to log them or see progress over time.",
+        pt: "Quem quer viver de forma mais sustentável raramente mantém hábitos novos: não há uma forma simples de os registar nem de ver a evolução ao longo do tempo.",
+      },
+      role: {
+        en: "I designed the relational schema (users, habits, logs and their relations) and the Sequelize models, built the REST API routes in Express with input validation and error handling, and wired the Vue front-end to the API, including the progress charts.",
+        pt: "Desenhei o esquema relacional (utilizadores, hábitos, registos e as suas relações) e os modelos Sequelize, desenvolvi as rotas da API REST em Express com validação de dados e tratamento de erros, e liguei o front-end em Vue à API, incluindo os gráficos de progresso.",
+      },
       techRoles: {
         "Node.js": { en: "Runtime for the REST API", pt: "Ambiente de execução da API REST" },
         Express: { en: "REST routes and server logic", pt: "Rotas REST e lógica de servidor" },
         Sequelize: { en: "Models over the MySQL schema", pt: "Modelos sobre o esquema MySQL" },
         MySQL: { en: "Relational database", pt: "Base de dados relacional" },
-        Python: { en: "Generator that seeds the database with realistic data", pt: "Gerador que preenche a base de dados com dados realistas" },
+        Python: { en: "Seed generator for realistic test data (written by a teammate)", pt: "Gerador de dados de teste realistas (feito por um colega)" },
         "Vue 3": { en: "Front-end with charts and avatar decorations", pt: "Front-end com gráficos e decorações de avatar" },
       },
       architecture: [
@@ -241,6 +243,41 @@ export const curatedProjects: Project[] = [
         { title: { en: "Avatar decorations", pt: "Decorações de avatar" }, text: { en: "Users customise their avatar with decorations.", pt: "Os utilizadores personalizam o avatar com decorações." } },
         { title: { en: "Realistic seed data", pt: "Dados de teste realistas" }, text: { en: "A Python generator fills the database with realistic data.", pt: "Um gerador em Python preenche a base de dados com dados realistas." } },
       ],
+      learned: [
+        {
+          title: { en: "Designing an API others depend on", pt: "Desenhar uma API de que outros dependem" },
+          text: {
+            en: "Clear routes, consistent status codes and validated input mattered as much as the logic: my teammates built on the API, so every vague error cost the team time.",
+            pt: "Rotas claras, códigos de estado consistentes e dados validados contaram tanto como a lógica: os meus colegas trabalhavam sobre a API, por isso cada erro vago custava tempo à equipa.",
+          },
+        },
+        {
+          title: { en: "Connecting the front-end to real data", pt: "Ligar o front-end a dados reais" },
+          text: {
+            en: "Fetching from the API meant handling loading and error states and shaping responses for the charts. Next time I'd agree the API contract with the team before building either side.",
+            pt: "Ir buscar dados à API obrigou a tratar estados de carregamento e de erro e a adaptar as respostas aos gráficos. Da próxima vez, combinaria o contrato da API com a equipa antes de construir qualquer um dos lados.",
+          },
+        },
+      ],
+    },
+  },
+  {
+    title: "PAP – Information Panel",
+    description: {
+      en: "My final vocational project, built solo and graded 18/20: a dynamic information panel with a back-office to manage slides, the top bar and users with permission levels, login with hashed passwords, self-hosted on a Raspberry Pi with Apache2.",
+      pt: "O meu projeto final do curso profissional, feito individualmente e avaliado com 18/20: um painel informativo dinâmico com backoffice para gerir slides, a barra superior e utilizadores com níveis de permissão, login com palavras-passe cifradas (hash), alojado num Raspberry Pi com Apache2.",
+    },
+    icon: "fa-solid fa-display",
+    tech: ["PHP", "MySQL", "Bootstrap", "jQuery", "Raspberry Pi", "Apache"],
+    category: "fullstack",
+    year: "2023/24",
+    details: {
+      subtitle: { en: "A self-hosted information panel with a back-office.", pt: "Um painel informativo alojado localmente, com backoffice." },
+      team: { en: "Solo · final course project (18/20)", pt: "Individual · projeto final de curso (18/20)" },
+      role: {
+        en: "Everything: the MySQL schema, the PHP back-office, user management with permission levels, login with hashed passwords, and hosting it on a Raspberry Pi with Apache2.",
+        pt: "Tudo: o esquema MySQL, o backoffice em PHP, a gestão de utilizadores com níveis de permissão, o login com palavras-passe cifradas (hash) e o alojamento num Raspberry Pi com Apache2.",
+      },
     },
   },
   {
@@ -254,6 +291,35 @@ export const curatedProjects: Project[] = [
     logo: "projects/gameon.png",
     tech: ["Python", "customtkinter", "Pillow"],
     category: "desktop",
+    details: {
+      subtitle: { en: "A desktop game library manager in Python.", pt: "Um gestor de bibliotecas de jogos para desktop, em Python." },
+      team: { en: "Group of three", pt: "Grupo de três" },
+      role: {
+        en: "I built sign-up and login with role-based permissions, the user and game management features, and the comments and notifications system, persisted in files.",
+        pt: "Desenvolvi o registo e login com permissões por nível de utilizador, a gestão de utilizadores e de jogos, e o sistema de comentários e notificações, guardados em ficheiros.",
+      },
+    },
+  },
+  {
+    repo: "portfolio",
+    title: "Portfolio",
+    description: {
+      en: "This site. A bilingual (EN/PT) single-page app in React and TypeScript that pulls my public repositories from the GitHub API, merges them with hand-written project data, caches the result and gives each project its own page.",
+      pt: "Este site. Uma aplicação de página única bilingue (EN/PT) em React e TypeScript que vai buscar os meus repositórios públicos à API do GitHub, junta-os aos dados escritos à mão, guarda o resultado em cache e dá a cada projeto a sua própria página.",
+    },
+    icon: "fa-solid fa-user",
+    tech: ["React", "TypeScript", "Vite", "GitHub API"],
+    category: "web",
+    featured: true,
+    year: "2025/26",
+    details: {
+      subtitle: { en: "React + TypeScript, typed content, live GitHub data.", pt: "React + TypeScript, conteúdo tipado, dados do GitHub em tempo real." },
+      team: { en: "Solo", pt: "Individual" },
+      role: {
+        en: "Everything: the component structure, typed content model, EN/PT translations, GitHub API integration with caching and rate-limit handling, hash routing for project pages, and light/dark themes.",
+        pt: "Tudo: a estrutura de componentes, o modelo de conteúdo tipado, as traduções EN/PT, a integração com a API do GitHub com cache e tratamento de limites de pedidos, o routing por hash para as páginas de projeto e os temas claro/escuro.",
+      },
+    },
   },
   {
     repo: "Miguyy/compg-BinBlast",
@@ -266,19 +332,6 @@ export const curatedProjects: Project[] = [
     logo: "projects/binblast.png",
     tech: ["JavaScript", "Canvas", "ML5.js", "Bootstrap"],
     category: "games",
-  },
-  {
-    repo: "GrupoMML/Projecto-I",
-    title: "TeachMe",
-    description: {
-      en: "A tutoring platform connecting teachers and students, with tutor search by subject, quizzes, a leaderboard and mutual ratings. Each user has a customisable duck avatar for minigames, and lessons can take place in a virtual reality classroom. Group project.",
-      pt: "Uma plataforma de explicações que liga professores e alunos, com pesquisa de explicadores por disciplina, quizzes, uma tabela de classificação e avaliações mútuas. Cada utilizador tem um avatar de pato personalizável para minijogos, e as aulas podem decorrer numa sala de realidade virtual. Projeto de grupo.",
-    },
-    icon: "fa-solid fa-chalkboard-user",
-    logo: "projects/teachme.png",
-    tech: ["JavaScript", "Bootstrap", "A-Frame", "AR.js"],
-    category: "web",
-    year: "2024/25",
   },
   {
     repo: "GrupoMML/Campus-Compass",

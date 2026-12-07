@@ -2,7 +2,21 @@
 
 Starting point for the next session. Keep this current while working, not only at the end.
 
-_Last updated: 2026-12-05_
+_Last updated: 2026-12-07_
+
+## Job target (2026-12-07)
+Natixis Porto: [Python & React/Angular Developer | IT CIB](https://jobs.smartrecruiters.com/NatixisInPortugal/744000161279590-python-react-angular-developer-it-cib) as the stack to aim at; apply also to IT Trainee WE WANT YOU 2026 and Junior Full-stack Python w/ Angular. English is B1 (meets the trainee requirement, not IT CIB's "professional fluency").
+
+Gaps still open, in priority order:
+1. **Build one project:** FastAPI + PostgreSQL/pgvector + React/TS + pytest + Docker + GitHub Actions + a small RAG feature. Covers Python API, tests/TDD, CI/CD, AI ("Major Asset"). Then add it to `content.ts` and the CV.
+2. Deploy the portfolio and put its URL in the CV header and LinkedIn.
+3. Add tests to this repo (Vitest on `mergeProjects`), then Vitest can go back on the skills list.
+4. Raise English toward B2/C1 (a certificate helps).
+
+## CV
+Source: `cv/cv-en.html`, `cv/cv-pt.html`, `cv/cv.css`. Re-render to `public/cv/` with headless Chrome:
+`chrome --headless=new --no-pdf-header-footer --print-to-pdf=public/cv/manuel-teixeira-cv-en.pdf file:///…/cv/cv-en.html`
+Copy the PDFs to `Documentos Pessoais/Candidatura e Currículo/` after re-rendering.
 
 ## Goal
 A personal portfolio site (single page, English and Portuguese) that shows employers my back-end-focused web dev work. Full project context is in [CONTEXT.md](../CONTEXT.md).

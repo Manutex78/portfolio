@@ -2,9 +2,9 @@
 // src/data/content.ts; this file holds everything else on the page.
 
 const en = {
-  "meta.title": "Manuel Teixeira — Back-end Developer",
+  "meta.title": "Manuel Teixeira — Full-stack Developer",
   "meta.description":
-    "Manuel Teixeira — back-end focused web developer and Web Technologies and Development student at FMAD (UTP). Projects, skills and contact.",
+    "Manuel Teixeira — full-stack web developer (Python · React · Node.js) and Web Technologies and Development student at FMAD (UTP). Projects, skills and contact.",
   skip: "Skip to content",
 
   "nav.label": "Main navigation",
@@ -23,27 +23,27 @@ const en = {
   "header.cv": "See my CV",
   "nav.side": "Section menu",
 
-  "hero.role": "Back-end developer",
+  "hero.role": "Full-stack developer",
   "hero.panelLabel": "Profile summary, shown as an API response",
   "hero.stack": "Main stack",
-  "hero.lead": "I build REST APIs, model the databases under them and write the server logic in between.",
+  "hero.lead": "I build REST APIs, model the databases under them and connect them to React and Vue front-ends.",
   "hero.ctaWork": "See my projects",
   "hero.ctaContact": "Get in touch",
 
   "about.title": "About me",
   "about.p1":
-    "I'm a web developer focused on the back-end, currently studying **Web Technologies and Development at FMAD** (UTP). My path in IT began with a three-year vocational course and an internship diagnosing and repairing hardware and software, which taught me to approach problems methodically. I learn best by building: most of my projects started as something I wanted to exist.",
+    "I'm a full-stack web developer in my third year of **Web Technologies and Development at FMAD** (UTP), due to finish in 2027. My path in IT began with a three-year vocational course and an internship diagnosing and repairing hardware and software, which taught me to approach problems methodically. I learn best by building: most of my projects started as something I wanted to exist.",
   "about.p2":
-    "I specialise in the **back-end**: designing REST APIs with Node.js and Express, modelling relational data with Sequelize and MySQL, and writing Python scripts to generate and manage data. I also build front-ends in Vue and React. I'm currently deepening my knowledge of **TypeScript** and **React**, the technologies behind this website.",
-  "about.p3": "I'm available for internships, freelance projects and collaborations, particularly in back-end development.",
+    "My strength is the **back-end**: REST APIs with Node.js/Express and PHP, relational data in MySQL with Sequelize, and authentication with permission levels. I build front-ends in **React** with **TypeScript** (this website) and in Vue, and I also write **Python**.",
+  "about.p3": "I'm looking for full-stack internships and trainee roles, especially with Python and React.",
   "fact.focus": "Focus",
-  "fact.focusValue": "Back-end · Node.js, Express & MySQL",
+  "fact.focusValue": "Full-stack · Python, React, Node.js & SQL",
   "fact.builds": "Develops",
   "fact.buildsValue": "APIs, databases, web apps",
   "fact.studying": "Studying",
   "fact.studyingValue": "Web Technologies & Development @ FMAD",
   "fact.speaks": "Languages",
-  "fact.speaksValue": "Portuguese & English",
+  "fact.speaksValue": "Portuguese (native) · English (B1)",
   "fact.status": "Availability",
 
   "journey.title": "Experience & education",
@@ -95,7 +95,7 @@ const en = {
 
   "contact.lead": "Let's work together",
   "contact.text":
-    "I'm open to internship opportunities, freelance projects and collaborations. If you have a role or a project in mind, send me an email and I'll reply as soon as possible.",
+    "I'm looking for full-stack internships and trainee roles. If you have a role in mind, send me an email and I'll reply as soon as possible.",
   "contact.email": "Send an email",
   "contact.name": "Name",
   "contact.namePlaceholder": "Your name",
@@ -146,9 +146,9 @@ export type UIKey = keyof typeof en;
 
 // Record<UIKey, string> makes a missing Portuguese key a type error
 const pt: Record<UIKey, string> = {
-  "meta.title": "Manuel Teixeira — Programador Back-end",
+  "meta.title": "Manuel Teixeira — Programador Full-stack",
   "meta.description":
-    "Manuel Teixeira — programador web focado em back-end e estudante de Tecnologias e Desenvolvimento Web na FMAD (UTP). Projetos, competências e contacto.",
+    "Manuel Teixeira — programador web full-stack (Python · React · Node.js) e estudante de Tecnologias e Desenvolvimento Web na FMAD (UTP). Projetos, competências e contacto.",
   skip: "Saltar para o conteúdo",
 
   "nav.label": "Navegação principal",
@@ -167,27 +167,27 @@ const pt: Record<UIKey, string> = {
   "header.cv": "Ver CV",
   "nav.side": "Menu de secções",
 
-  "hero.role": "Programador back-end",
+  "hero.role": "Programador full-stack",
   "hero.panelLabel": "Resumo do perfil, apresentado como resposta de uma API",
   "hero.stack": "Stack principal",
-  "hero.lead": "Desenvolvo APIs REST, modelo as bases de dados que as suportam e escrevo a lógica de servidor que as liga.",
+  "hero.lead": "Desenvolvo APIs REST, modelo as bases de dados que as suportam e ligo-as a front-ends em React e Vue.",
   "hero.ctaWork": "Ver projetos",
   "hero.ctaContact": "Entrar em contacto",
 
   "about.title": "Sobre mim",
   "about.p1":
-    "Sou programador web com foco em back-end e estudo **Tecnologias e Desenvolvimento Web na FMAD** (UTP). O meu percurso em informática começou com um curso profissional de três anos e um estágio em diagnóstico e reparação de hardware e software, que me ensinou a abordar os problemas de forma metódica. Aprendo sobretudo a construir: a maioria dos meus projetos nasceu de algo que eu queria que existisse.",
+    "Sou programador web full-stack no 3.º ano de **Tecnologias e Desenvolvimento Web na FMAD** (UTP), com conclusão prevista em 2027. O meu percurso em informática começou com um curso profissional de três anos e um estágio em diagnóstico e reparação de hardware e software, que me ensinou a abordar os problemas de forma metódica. Aprendo sobretudo a construir: a maioria dos meus projetos nasceu de algo que eu queria que existisse.",
   "about.p2":
-    "A minha especialidade é o **back-end**: desenvolvimento de APIs REST com Node.js e Express, modelação de dados relacionais com Sequelize e MySQL e scripts em Python para gerar e gerir dados. Desenvolvo também front-ends em Vue e React. Atualmente, estou a aprofundar **TypeScript** e **React**, as tecnologias com que este site foi construído.",
-  "about.p3": "Estou disponível para estágios, projetos freelance e colaborações, em particular na área de back-end.",
+    "O meu ponto forte é o **back-end**: APIs REST com Node.js/Express e PHP, dados relacionais em MySQL com Sequelize, e autenticação com níveis de permissão. Desenvolvo front-ends em **React** com **TypeScript** (este site) e em Vue, e programo também em **Python**.",
+  "about.p3": "Procuro estágios e traineeships full-stack, sobretudo com Python e React.",
   "fact.focus": "Foco",
-  "fact.focusValue": "Back-end · Node.js, Express e MySQL",
+  "fact.focusValue": "Full-stack · Python, React, Node.js e SQL",
   "fact.builds": "Desenvolve",
   "fact.buildsValue": "APIs, bases de dados, apps web",
   "fact.studying": "Estuda",
   "fact.studyingValue": "Tecnologias e Desenvolvimento Web @ FMAD",
   "fact.speaks": "Idiomas",
-  "fact.speaksValue": "Português e Inglês",
+  "fact.speaksValue": "Português (nativo) · Inglês (B1)",
   "fact.status": "Disponibilidade",
 
   "journey.title": "Experiência e formação",
@@ -239,7 +239,7 @@ const pt: Record<UIKey, string> = {
 
   "contact.lead": "Vamos trabalhar juntos",
   "contact.text":
-    "Estou disponível para oportunidades de estágio, projetos freelance e colaborações. Se tiver uma vaga ou um projeto em mente, envie-me um email e responderei com a maior brevidade possível.",
+    "Procuro estágios e traineeships full-stack. Se tiver uma vaga em mente, envie-me um email e responderei com a maior brevidade possível.",
   "contact.email": "Enviar email",
   "contact.name": "Nome",
   "contact.namePlaceholder": "O seu nome",
