@@ -28,25 +28,6 @@ const LANGUAGE_ICON: Record<string, string> = {
   Shell: "fa-solid fa-terminal",
 };
 
-// GitHub's own language colors, for the dot on each project card
-export const LANGUAGE_COLOR: Record<string, string> = {
-  JavaScript: "#f1e05a",
-  TypeScript: "#3178c6",
-  Python: "#3572a5",
-  Dart: "#00b4ab",
-  HTML: "#e34c26",
-  CSS: "#663399",
-  Java: "#b07219",
-  Kotlin: "#a97bff",
-  Swift: "#f05138",
-  Rust: "#dea584",
-  Shell: "#89e051",
-  "C#": "#178600",
-  "C++": "#f34b7d",
-  C: "#555555",
-  Go: "#00add8",
-};
-
 const prettyName = (name: string) => name.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
 function repoToProject(repo: GithubRepo): Project {
