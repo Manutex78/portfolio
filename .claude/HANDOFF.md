@@ -8,8 +8,8 @@ _Last updated: 2026-12-07_
 Natixis Porto: [Python & React/Angular Developer | IT CIB](https://jobs.smartrecruiters.com/NatixisInPortugal/744000161279590-python-react-angular-developer-it-cib) as the stack to aim at; apply also to IT Trainee WE WANT YOU 2026 and Junior Full-stack Python w/ Angular. English is B1 (meets the trainee requirement, not IT CIB's "professional fluency").
 
 Gaps still open, in priority order:
-1. **Build one project:** FastAPI + PostgreSQL/pgvector + React/TS + pytest + Docker + GitHub Actions + a small RAG feature. Covers Python API, tests/TDD, CI/CD, AI ("Major Asset"). Then add it to `content.ts` and the CV.
-2. ~~Deploy~~ Done 2026-12-07: live at https://manuel-teixeira.vercel.app (Vercel project `manuel-teixeira`, team `manuels-projects-87e24362`, auto-deploys `main`, previews per PR). URL is on the CV + Figma CVs. Still to do: add it to LinkedIn.
+1. **Build the portfolio back-office (in progress, see below):** FastAPI + PostgreSQL + pytest + Docker + GitHub Actions, later a small AI feature. Covers Python API, tests, CI/CD. Then add it to `content.ts`, the CV and Figma.
+2. Put the live URL on LinkedIn (CV + site already have it).
 3. Add tests to this repo (Vitest on `mergeProjects`), then Vitest can go back on the skills list.
 4. Raise English toward B2/C1 (a certificate helps).
 
@@ -19,32 +19,26 @@ Source: `cv/cv-en.html`, `cv/cv-pt.html`, `cv/cv.css`. Re-render to `public/cv/`
 Copy the PDFs to `Documentos Pessoais/Candidatura e Currículo/` after re-rendering.
 
 ## Goal
-A personal portfolio site (single page, English and Portuguese) that shows employers my back-end-focused web dev work. Full project context is in [CONTEXT.md](../CONTEXT.md).
+Portfolio site (React, EN/PT) plus a Python back-office to manage its content. Live at https://manuel-teixeira.vercel.app (Vercel project `manuel-teixeira`, deploys from `main`, previews per PR).
 
 ## How to run
-```sh
-npm install
-npm run dev        # dev server (Vite)
-npm run typecheck  # the only automated check; passes as of 2026-12-05
-npm run build      # tsc -b && vite build -> dist/
-```
+Site: `npm install`, `npm run dev`, `npm run typecheck`, `npm run build`.
+API: see [backend/README.md](../backend/README.md). Short version, from `backend/`:
+`docker compose up -d` (repo root, Docker Desktop running) → `.venv\Scripts\Activate.ps1` → `pytest` / `uvicorn app.main:app --reload`.
+Local Postgres is on **port 5433**: a native PostgreSQL 18 service already uses 5432.
 
-## Current state
-- Stack: React 19 + TypeScript + Vite 6, plain CSS. **Not Next.js.**
-- Branch `main` is **1 commit ahead of `origin/main`** and not pushed. That commit is `e6b70f6` feat: add ProjectPage component.
-- Project detail pages exist: `src/components/ProjectPage.tsx`, routed by the URL hash (`#/projects/<slug>`) in `src/hooks/useRoute.ts`.
-- `public/photo.jpg` now exists.
+## Back-office plan (deadline ~2026-12-21, pair mode: Claude scaffolds, Manuel builds features)
+Decisions: FastAPI, SQLAlchemy 2 + psycopg3, Alembic, Supabase used as plain Postgres, JWT + bcrypt for one admin, API on Vercel under `/api` (same project), translations as JSONB `{en, pt}`, GitHub data via an "import" button (DB is the source of truth).
+1. ✅ Scaffold (PR #4, branch `feat/api-scaffold`): health endpoint, config, DB, Alembic, Docker Compose, pytest (2 passing), ruff, CI `api` job, `vercel.json`, Vite `/api` proxy.
+2. **Next, Manuel:** `Project` model in `backend/app/models/project.py` → first Alembic migration → CRUD router `/api/projects` → tests.
+3. Auth: admin user, login → JWT, protect write routes (Manuel).
+4. Seed `content.ts` projects into the DB; the site reads from the API (pair).
+5. Messages: contact form → inbox (Manuel).
+6. React admin pages, designed in Figma first (pair).
+7. Production: create the Supabase project (needs Manuel's OK), set `DATABASE_URL` (transaction pooler) + `ENVIRONMENT=production` in Vercel, run migrations (Claude).
+After v1: experience, skills, site text, GitHub import, AI feature.
 
-## In progress
-- Nothing mid-change.
-
-## Next steps
-1. Review `ProjectPage` and the hash routing (try the `code-reviewer` agent), then push `main`.
-2. Update `CONTEXT.md`: it's dated 2026-11-12, so it misses ProjectPage, `useRoute`, `useClock` and `SideNav`, and still says there's no photo.
-3. Add `tsconfig.tsbuildinfo` to `.gitignore` and remove it from git (`git rm --cached`). It's a build artefact.
-4. Delete the empty `conversation-2026-10-23-203119.txt` at the root.
-5. Decide whether to commit the project `CLAUDE.md` (currently untracked) and the `Claude outputs/` folder.
-6. Consider adding Vitest for a few tests (for example `mergeProjects` in `src/lib/github.ts`). Tests stand out to reviewers.
-
-## Open questions / blockers
-- Deploy: Vercel (decided 2026-12-07). CI = GitHub Actions (`.github/workflows/ci.yml`); next: protect `main` so the CI check is required.
+## Open
+- Custom domain: not decided (options: rename the .vercel.app, or buy manuelteixeira.dev ~$10/yr; check the GitHub Student Pack).
+- `.claude/` and `CLAUDE.md` are gitignored but still tracked: keep tracking or `git rm --cached`?
+- Branch protection on `main` (require CI) not set.
