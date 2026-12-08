@@ -29,7 +29,7 @@ Local Postgres is on **port 5433**: a native PostgreSQL 18 service already uses 
 
 ## Back-office plan (deadline ~2026-12-21, pair mode: Claude scaffolds, Manuel builds features)
 Decisions: FastAPI, SQLAlchemy 2 + psycopg3, Alembic, Supabase used as plain Postgres, JWT + bcrypt for one admin, API on Vercel under `/api` (same project), translations as JSONB `{en, pt}`, GitHub data via an "import" button (DB is the source of truth).
-1. ✅ Scaffold (branch `feat/api-scaffold`, not committed yet): health endpoint, config, DB, Alembic, Docker Compose, pytest (2 passing), ruff, CI `api` job, `vercel.json`, Vite `/api` proxy.
+1. ✅ Scaffold (PR #4, branch `feat/api-scaffold`): health endpoint, config, DB, Alembic, Docker Compose, pytest (2 passing), ruff, CI `api` job, `vercel.json`, Vite `/api` proxy.
 2. **Next, Manuel:** `Project` model in `backend/app/models/project.py` → first Alembic migration → CRUD router `/api/projects` → tests.
 3. Auth: admin user, login → JWT, protect write routes (Manuel).
 4. Seed `content.ts` projects into the DB; the site reads from the API (pair).
@@ -39,7 +39,6 @@ Decisions: FastAPI, SQLAlchemy 2 + psycopg3, Alembic, Supabase used as plain Pos
 After v1: experience, skills, site text, GitHub import, AI feature.
 
 ## Open
-- PR #3 (`chore/live-url-and-meta`) waiting for merge.
 - Custom domain: not decided (options: rename the .vercel.app, or buy manuelteixeira.dev ~$10/yr; check the GitHub Student Pack).
 - `.claude/` and `CLAUDE.md` are gitignored but still tracked: keep tracking or `git rm --cached`?
 - Branch protection on `main` (require CI) not set.
