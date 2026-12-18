@@ -1,8 +1,9 @@
 node_modules
 dist
-.claude
-CLAUDE.md
 tsconfig.tsbuildinfo
+
+# Claude Code: local notes, agents and instructions (never commit)
+.claude/
 
 # Python
 .env
