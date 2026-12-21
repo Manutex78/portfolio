@@ -5,15 +5,18 @@ import { useI18n } from "../i18n/LanguageContext";
 import type { UIKey } from "../i18n/ui";
 import { ProjectCard } from "./ProjectCard";
 
-type SortKey = "updated" | "stars" | "name";
+type SortKey = "recommended" | "updated" | "stars" | "name";
 
 const SORTERS: Record<SortKey, (a: Project, b: Project) => number> = {
+  // Keeps the hand-picked order from content.ts (sort is stable), auto-imported repos after
+  recommended: () => 0,
   updated: (a, b) => (b.updatedAt ?? "").localeCompare(a.updatedAt ?? ""),
   stars: (a, b) => (b.stars ?? 0) - (a.stars ?? 0),
   name: (a, b) => a.title.localeCompare(b.title),
 };
 
 const SORT_LABELS: Record<SortKey, UIKey> = {
+  recommended: "projects.sortRecommended",
   updated: "projects.sortUpdated",
   stars: "projects.sortStars",
   name: "projects.sortName",
@@ -34,7 +37,7 @@ export function Projects({ projects, status, error, retry }: ProjectsProps) {
   const { t, l } = useI18n();
   const [category, setCategory] = useState<Category | "all">("all");
   const [query, setQuery] = useState("");
-  const [sort, setSort] = useState<SortKey>("updated");
+  const [sort, setSort] = useState<SortKey>("recommended");
   const [showAll, setShowAll] = useState(false);
   // Typing stays responsive while the grid re-filters
   const deferredQuery = useDeferredValue(query);

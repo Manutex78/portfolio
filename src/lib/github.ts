@@ -90,9 +90,10 @@ export const withRepoLinks = (projects: Project[]): Project[] =>
 
 export function mergeProjects(curated: Project[], repos: GithubRepo[], hidden: string[] = []): Project[] {
   const merged = withRepoLinks(curated);
-  const isHidden = (name: string) => hidden.some((h) => h.toLowerCase() === name.toLowerCase());
+  // Same rule as curated repos: "owner/name" hides exactly that repo, a bare name hides one of yours
+  const isHidden = (r: GithubRepo) => hidden.some((h) => matchesRepo(h, r));
   for (const r of repos) {
-    if (isHidden(r.name)) continue;
+    if (isHidden(r)) continue;
     const match = merged.find((p) => p.repo && matchesRepo(p.repo, r));
     if (match) {
       match.github = r.html_url;

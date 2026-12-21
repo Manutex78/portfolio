@@ -3,73 +3,76 @@
 <head>
 <meta charset="utf-8">
 <title>Manuel Teixeira – CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cv.css">
 </head>
 <body>
 <header>
   <h1>Manuel Teixeira</h1>
-  <p class="role">Junior Full-Stack Developer · Python · React</p>
-  <p class="contact">Porto, Portugal · +351 916 746 728 · <a href="mailto:manutex782006@gmail.com">manutex782006@gmail.com</a> · <a href="https://www.linkedin.com/in/manutex/">linkedin.com/in/manutex</a> · <a href="https://github.com/Manutex78">github.com/Manutex78</a> · <a href="https://manuel-teixeira.vercel.app">manuel-teixeira.vercel.app</a></p>
+  <p class="role">Web Development Student · Full-Stack (JavaScript/TypeScript, Python, React)</p>
+  <p class="contact">Porto, Portugal · +351 916 746 728 · <a href="mailto:manutex782006@gmail.com">manutex782006@gmail.com</a></p>
+  <p class="contact"><a href="https://linkedin.com/in/manutex">https://linkedin.com/in/manutex</a> · <a href="https://github.com/Manutex78">https://github.com/Manutex78</a> · <a href="https://manuel-teixeira.vercel.app">https://manuel-teixeira.vercel.app</a></p>
 </header>
 
 <section>
   <h2>Profile</h2>
-  <p>Web Technologies and Development student (expected 2027) focused on full-stack development: REST APIs, relational databases and React/TypeScript front-ends. Looking for a traineeship or junior role where I can ship tested, maintainable software in a team.</p>
+  <p>Final-year Web Technologies and Development student (BSc expected 2027) with a 3-year vocational IT course and a technical internship behind me. I build full-stack web apps in teams and on my own: relational data models, authentication and Vue/React front-ends. Looking for an IT internship or trainee programme where I can build reliable software as part of a team, and keen to pick up Java or C#.</p>
 </section>
 
 <section>
   <h2>Skills</h2>
   <ul class="skills">
-    <li><strong>Languages:</strong> Python, JavaScript, TypeScript, PHP, SQL, HTML, CSS</li>
-    <li><strong>Back-end &amp; data:</strong> Node.js, Express, PHP, REST APIs, Sequelize (ORM), MySQL, MongoDB</li>
-    <li><strong>Auth &amp; hosting:</strong> JWT, bcrypt, Apache, Raspberry Pi</li>
-    <li><strong>Front-end:</strong> React, Vue 3, Pinia, Chart.js, Bootstrap, jQuery</li>
-    <li><strong>Tools:</strong> Git, GitHub, Vite, npm, VS Code</li>
+    <li><strong>Languages:</strong> TypeScript, JavaScript, SQL, Python, PHP, HTML, CSS</li>
+    <li><strong>Back-end &amp; data:</strong> Node.js, Express, REST APIs, Sequelize (ORM), MySQL, MongoDB (coursework)</li>
+    <li><strong>Auth &amp; security:</strong> JWT, bcrypt, role-based permissions</li>
+    <li><strong>Front-end:</strong> React, Vue 3, Pinia, Chart.js, Bootstrap</li>
+    <li><strong>Tools:</strong> Git, GitHub (pull requests), GitHub Actions, Vite, npm, Apache</li>
   </ul>
 </section>
 
 <section>
   <h2>Projects</h2>
   <article>
-    <h3>Modo – sustainable habit tracker <span class="meta">Team of 3 · 2025/26</span></h3>
-    <p class="stack">Node.js, Express, Sequelize, MySQL, Vue 3</p>
+    <h3>Modo – sustainable habit tracker <span class="meta">Team of 3, 2025–2026</span></h3>
+    <p class="stack">Node.js, Express, Sequelize, MySQL, Vue 3, Pinia, JWT · <a href="https://github.com/Miguyy/PII-Modo">https://github.com/Miguyy/PII-Modo</a></p>
     <ul>
-      <li>Designed the relational MySQL schema and Sequelize models for users, habits and progress logs.</li>
-      <li>Built the Express REST API with input validation and consistent error responses for the rest of the team.</li>
-      <li>Connected the Vue front-end to the API, including loading/error states and progress charts.</li>
+      <li>Built the password-reset flow over WebSockets: expiring JWT reset tokens, bcrypt hashing and reset emails.</li>
+      <li>Wrote the first Sequelize models for users, habits, tasks and logs (MySQL), merged through pull requests.</li>
+      <li>Wrote most of the Pinia user and habit stores and the habit statistics chart (Chart.js), connecting the Vue views to the REST API.</li>
     </ul>
   </article>
   <article>
-    <h3>PAP – Information Panel <span class="meta">Solo · final course project, 18/20</span></h3>
+    <h3>PAP (Professional Aptitude Project) – Information Panel <span class="meta">Solo final course project, graded 18/20</span></h3>
     <p class="stack">PHP 8.3, MySQL, Bootstrap, jQuery, Apache, Raspberry Pi</p>
     <ul>
-      <li>Built a dynamic information panel with a back-office to manage slides, the top bar and users.</li>
+      <li>Built it end to end on my own: a dynamic information panel with a back-office to manage slides, the top bar and users.</li>
       <li>Implemented login with hashed passwords and permission levels; self-hosted it on a Raspberry Pi with Apache2.</li>
     </ul>
   </article>
   <article>
-    <h3>Portfolio – personal site <span class="meta">Solo · 2025/26</span></h3>
-    <p class="stack">React, TypeScript, Vite, GitHub REST API</p>
+    <h3>Portfolio – personal site <span class="meta">Solo, 2025–2026</span></h3>
+    <p class="stack">React, TypeScript, Vite, GitHub REST API, GitHub Actions</p>
     <ul>
-      <li>Bilingual (EN/PT) single-page app that loads my repositories from the GitHub API, with caching and rate-limit handling.</li>
+      <li>Bilingual (EN/PT) single-page app that loads my repositories from the GitHub API, with caching and rate-limit error handling; type-checked and built in CI on every pull request.</li>
     </ul>
   </article>
   <article>
     <h3>GameON! – game library manager <span class="meta">Team of 3</span></h3>
     <p class="stack">Python, customtkinter</p>
     <ul>
-      <li>Built sign-up and login with role-based permissions.</li>
-      <li>Implemented user and game management, comments and notifications, persisted in files.</li>
+      <li>Built sign-up and login with role-based permissions, plus user and game management, comments and notifications, persisted in files.</li>
     </ul>
   </article>
-  <p class="other">In progress: <strong>Legacy</strong>, a social platform that turns the UN SDGs into personal activity lists (team of four, 2026/27).</p>
+  <p class="other">In progress: <strong>Legacy</strong> (team of 4, 2026–2027), a social platform that turns the United Nations Sustainable Development Goals into personal activity lists; I build the responsive Vue 3 views, with light and dark themes.</p>
 </section>
 
 <section>
   <h2>Education</h2>
   <article>
     <h3>BSc in Web Technologies and Development <span class="meta">2024 – 2027 (expected)</span></h3>
-    <p>FMAD (formerly ESMAD) · UTP, Porto</p>
+    <p>FMAD (formerly ESMAD), Universidade Técnica do Porto (formerly Politécnico do Porto)</p>
   </article>
   <article>
     <h3>IT Management Technician (vocational upper-secondary course) <span class="meta">2021 – 2024</span></h3>
@@ -80,18 +83,18 @@
 <section>
   <h2>Experience</h2>
   <article>
-    <h3>Store Operator (part-time) – Pingo Doce <span class="meta">2025 – present</span></h3>
-    <p>Customer service and stock management, alongside full-time studies.</p>
+    <h3>Store Operator (part-time) – Pingo Doce <span class="meta">2025 – Present</span></h3>
+    <p>Customer service and stock management, while studying full time.</p>
   </article>
   <article>
     <h3>IT Technician Intern – Teklit <span class="meta">2023 – 2024</span></h3>
-    <p>Diagnosed and repaired hardware and software on computers, phones and consoles; logged repairs and kept customers updated on their status.</p>
+    <p>Diagnosed and repaired hardware and software faults; logged each repair and kept customers updated on its status.</p>
   </article>
 </section>
 
 <section>
   <h2>Languages</h2>
-  <p>Portuguese (native) · English (B1)</p>
+  <p>Portuguese (native) · English (B1, CEFR)</p>
 </section>
 </body>
 </html>

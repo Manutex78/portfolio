@@ -81,7 +81,7 @@ export function Header({ sections, activeId }: HeaderProps) {
       <a className="brand" href="#top">
         <img src="logo-mark-dark.svg" alt="" width={40} height={40} />
         <span>
-          manuel<span className="brand-dot">.</span>dev
+          manuel<span className="brand-dot">.</span>teixeira
         </span>
       </a>
 
@@ -97,12 +97,18 @@ export function Header({ sections, activeId }: HeaderProps) {
             {t(label)}
           </a>
         ))}
+        {/* On narrow phones the CV link moves into the menu (see .nav-cv / .header-cv) */}
+        {cvHref && (
+          <a className="nav-cv" href={cvHref} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>
+            {t("header.cv")}
+          </a>
+        )}
         <span className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
       </nav>
 
       <div className="header-actions">
         {cvHref && (
-          <a className="btn btn-primary btn-sm" href={cvHref} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-ghost btn-sm header-cv" href={cvHref} target="_blank" rel="noopener noreferrer">
             {t("header.cv")}
           </a>
         )}

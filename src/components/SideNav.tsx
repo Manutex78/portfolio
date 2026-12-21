@@ -17,12 +17,12 @@ export function SideNav({ sections, activeId }: SideNavProps) {
         <a
           key={id}
           href={`#${id}`}
-          title={t(label)}
           className={activeId === id ? "active" : undefined}
           aria-current={activeId === id ? "true" : undefined}
         >
           <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-          <span className="visually-hidden">{t(label)}</span>
+          {/* Shown as a tooltip on hover and keyboard focus; read by screen readers as the link name */}
+          <span className="side-nav-label">{t(label)}</span>
         </a>
       ))}
     </nav>
