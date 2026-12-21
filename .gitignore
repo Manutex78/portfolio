@@ -4,3 +4,10 @@ tsconfig.tsbuildinfo
 
 # Claude Code: local notes, agents and instructions (never commit)
 .claude/
+
+# Python
+.env
+.venv
+__pycache__/
+.pytest_cache/
+.ruff_cache/
