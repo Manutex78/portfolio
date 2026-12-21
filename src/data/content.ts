@@ -36,8 +36,8 @@ export const TIME_ZONE = "Europe/Lisbon";
 // Shown above the name in the hero and in the About facts; set to null to hide it
 export const AVAILABILITY: Localized | null = {
   // U+2011 non-breaking hyphens keep "full-stack" on one line
-  en: "Open to full‑stack internships & trainee roles (Python · React)",
-  pt: "Disponível para estágios e traineeships full‑stack (Python · React)",
+  en: "Open to a full‑stack curricular internship from Feb 2027 (Python · React)",
+  pt: "Disponível para estágio curricular full‑stack a partir de fev. 2027 (Python · React)",
 };
 
 export interface SkillGroup {
