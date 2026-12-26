@@ -26,7 +26,7 @@ const en = {
   "hero.role": "Full-stack developer",
   "hero.panelLabel": "Profile summary, shown as an API response",
   "hero.stack": "Main stack",
-  "hero.lead": "I build REST APIs, model the databases under them and connect them to React and Vue front-ends.",
+  "hero.lead": "I model databases, build secure auth flows and connect front-ends to real data, with Python, React and Vue.",
   "hero.ctaWork": "See my projects",
   "hero.ctaContact": "Get in touch",
 
@@ -34,7 +34,7 @@ const en = {
   "about.p1":
     "I'm a full-stack web developer in my third year of **Web Technologies and Development at FMAD** (UTP), due to finish in 2027. My path in IT began with a three-year vocational course and an internship diagnosing and repairing hardware and software, which taught me to approach problems methodically. I learn best by building: most of my projects started as something I wanted to exist.",
   "about.p2":
-    "My strength is the **back-end**: REST APIs with Node.js/Express and PHP, relational data in MySQL with Sequelize, and authentication with permission levels. I build front-ends in **React** with **TypeScript** (this website) and in Vue, and I also write **Python**.",
+    "My strength is the **back-end**: data modelling with Sequelize and MySQL, and authentication — JWT reset tokens and bcrypt in Modo, permission levels in PHP for my final school project. On the front-end I work with **React** and **TypeScript** (this website), Vue and Pinia, and I also write **Python**.",
   "about.p3": "I'm looking for full-stack internships and trainee roles, especially with Python and React.",
   "fact.focus": "Focus",
   "fact.focusValue": "Full-stack · Python, React, Node.js & SQL",
@@ -61,6 +61,7 @@ const en = {
   "projects.search": "Search projects…",
   "projects.searchLabel": "Search projects",
   "projects.sortLabel": "Sort projects",
+  "projects.sortRecommended": "Recommended",
   "projects.sortUpdated": "Recently updated",
   "projects.sortStars": "Most stars",
   "projects.sortName": "A–Z",
@@ -103,7 +104,7 @@ const en = {
   "contact.emailPlaceholder": "you@example.com",
   "contact.message": "Message",
   "contact.messagePlaceholder": "What would you like to talk about?",
-  "contact.send": "Send message",
+  "contact.send": "Open in your email app",
   "contact.or": "or write directly:",
   "contact.subject": "Portfolio contact from {name}",
   "contact.copied": "Copied",
@@ -170,7 +171,7 @@ const pt: Record<UIKey, string> = {
   "hero.role": "Programador full-stack",
   "hero.panelLabel": "Resumo do perfil, apresentado como resposta de uma API",
   "hero.stack": "Stack principal",
-  "hero.lead": "Desenvolvo APIs REST, modelo as bases de dados que as suportam e ligo-as a front-ends em React e Vue.",
+  "hero.lead": "Modelo bases de dados, desenvolvo fluxos de autenticação seguros e ligo front-ends a dados reais, com Python, React e Vue.",
   "hero.ctaWork": "Ver projetos",
   "hero.ctaContact": "Entrar em contacto",
 
@@ -178,7 +179,7 @@ const pt: Record<UIKey, string> = {
   "about.p1":
     "Sou programador web full-stack no 3.º ano de **Tecnologias e Desenvolvimento Web na FMAD** (UTP), com conclusão prevista em 2027. O meu percurso em informática começou com um curso profissional de três anos e um estágio em diagnóstico e reparação de hardware e software, que me ensinou a abordar os problemas de forma metódica. Aprendo sobretudo a construir: a maioria dos meus projetos nasceu de algo que eu queria que existisse.",
   "about.p2":
-    "O meu ponto forte é o **back-end**: APIs REST com Node.js/Express e PHP, dados relacionais em MySQL com Sequelize, e autenticação com níveis de permissão. Desenvolvo front-ends em **React** com **TypeScript** (este site) e em Vue, e programo também em **Python**.",
+    "O meu ponto forte é o **back-end**: modelação de dados com Sequelize e MySQL, e autenticação — tokens JWT de recuperação e bcrypt no Modo, níveis de permissão em PHP no meu projeto final de curso. No front-end trabalho com **React** e **TypeScript** (este site), Vue e Pinia, e programo também em **Python**.",
   "about.p3": "Procuro estágios e traineeships full-stack, sobretudo com Python e React.",
   "fact.focus": "Foco",
   "fact.focusValue": "Full-stack · Python, React, Node.js e SQL",
@@ -205,6 +206,7 @@ const pt: Record<UIKey, string> = {
   "projects.search": "Pesquisar projetos…",
   "projects.searchLabel": "Pesquisar projetos",
   "projects.sortLabel": "Ordenar projetos",
+  "projects.sortRecommended": "Recomendados",
   "projects.sortUpdated": "Atualizados recentemente",
   "projects.sortStars": "Mais estrelas",
   "projects.sortName": "A–Z",
@@ -247,7 +249,7 @@ const pt: Record<UIKey, string> = {
   "contact.emailPlaceholder": "voce@exemplo.com",
   "contact.message": "Mensagem",
   "contact.messagePlaceholder": "Sobre o que gostaria de falar?",
-  "contact.send": "Enviar mensagem",
+  "contact.send": "Abrir na app de email",
   "contact.or": "ou escreva diretamente:",
   "contact.subject": "Contacto pelo portefólio de {name}",
   "contact.copied": "Copiado",

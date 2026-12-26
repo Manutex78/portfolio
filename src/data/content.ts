@@ -36,8 +36,8 @@ export const TIME_ZONE = "Europe/Lisbon";
 // Shown above the name in the hero and in the About facts; set to null to hide it
 export const AVAILABILITY: Localized | null = {
   // U+2011 non-breaking hyphens keep "full-stack" on one line
-  en: "Open to full‑stack internships & trainee roles (Python · React)",
-  pt: "Disponível para estágios e traineeships full‑stack (Python · React)",
+  en: "Open to a full‑stack curricular internship from Feb 2027 (Python · React)",
+  pt: "Disponível para estágio curricular full‑stack a partir de fev. 2027 (Python · React)",
 };
 
 export interface SkillGroup {
@@ -58,14 +58,14 @@ export const skills: SkillGroup[] = [
   {
     title: { en: "Back-end & data", pt: "Back-end e dados" },
     icon: "fa-solid fa-server",
-    items: ["Python", "Node.js", "Express", "Sequelize", "MySQL"],
-    usedIn: ["Modo", "GameON!"],
+    items: ["Python", "Node.js", "Express", "PHP", "Sequelize", "MySQL"],
+    usedIn: ["Modo", "PAP", "GameON!"],
     main: true,
   },
   {
     title: "Front-end",
     icon: "fa-solid fa-layer-group",
-    items: ["React", "TypeScript", "Vue 3", "Chart.js", "Bootstrap"],
+    items: ["React", "TypeScript", "Vue 3", "Pinia", "Chart.js", "Bootstrap"],
     usedIn: ["Portfolio", "Modo"],
   },
   {
@@ -79,6 +79,9 @@ export const skills: SkillGroup[] = [
     items: ["Git", "GitHub", "VS Code", "Vite", "npm"],
   },
 ];
+
+// The hero's "Main stack" row and the "stack" field of the API card: what you most want to be hired for
+export const HERO_STACK: Tech[] = ["Python", "React", "TypeScript", "Node.js", "Express", "MySQL"];
 
 export interface Mission {
   start: number;
@@ -115,7 +118,7 @@ export const missions: Mission[] = [
   {
     start: 2023,
     end: 2024,
-    title: { en: "Professional Internship", pt: "Estágio Profissional" },
+    title: { en: "IT Technician Intern", pt: "Técnico de Informática (estágio)" },
     org: "Teklit",
     kind: "work",
     description: {
@@ -197,58 +200,58 @@ export interface Project {
 // Repos without an entry here still show up automatically.
 export const curatedProjects: Project[] = [
   {
-    repo: "PII-Modo",
+    repo: "Miguyy/PII-Modo",
     title: "Modo",
     description: {
-      en: "A sustainable habit tracker. I designed the MySQL schema and Sequelize models, built the Express REST API, and connected the Vue front-end to it with charts of each user's progress. Team of three.",
-      pt: "Um gestor de hábitos sustentáveis. Desenhei o esquema MySQL e os modelos Sequelize, desenvolvi a API REST em Express e liguei o front-end em Vue à API, com gráficos do progresso de cada utilizador. Equipa de três.",
+      en: "A sustainable habit tracker. I wrote the first Sequelize models for users, habits, tasks and logs (MySQL), built the password-reset flow (JWT, bcrypt, WebSockets) and wrote most of the Pinia stores that connect the Vue views to the REST API. Team of three.",
+      pt: "Um gestor de hábitos sustentáveis. Escrevi os primeiros modelos Sequelize para utilizadores, hábitos, tarefas e registos (MySQL), desenvolvi o fluxo de recuperação de palavra-passe (JWT, bcrypt, WebSockets) e escrevi a maior parte das stores Pinia que ligam as vistas Vue à API REST. Equipa de três.",
     },
     icon: "fa-solid fa-seedling",
     logo: "projects/modo.png",
-    tech: ["Node.js", "Express", "Sequelize", "MySQL", "Python", "Vue 3"],
+    tech: ["Node.js", "Express", "Sequelize", "MySQL", "JWT", "Vue 3", "Pinia"],
     category: "fullstack",
     featured: true,
     year: "2025/26",
     details: {
-      subtitle: { en: "A sustainable habit tracker with a full back-end.", pt: "Um gestor de hábitos sustentáveis com back-end completo." },
+      subtitle: {
+        en: "A sustainable habit tracker built by a team of three. I wrote the first Sequelize models for users, habits, tasks and logs (MySQL), built the password-reset flow over WebSockets with expiring JWT tokens, bcrypt and reset emails, and wrote most of the Pinia stores that connect the Vue views to the REST API.",
+        pt: "Um gestor de hábitos sustentáveis feito por uma equipa de três. Escrevi os primeiros modelos Sequelize para utilizadores, hábitos, tarefas e registos (MySQL), desenvolvi o fluxo de recuperação de palavra-passe por WebSockets com tokens JWT com validade, bcrypt e emails de recuperação, e escrevi a maior parte das stores Pinia que ligam as vistas Vue à API REST.",
+      },
       team: { en: "Group of three", pt: "Grupo de três" },
       problem: {
         en: "People who want to live more sustainably rarely keep new habits: there's no easy way to log them or see progress over time.",
         pt: "Quem quer viver de forma mais sustentável raramente mantém hábitos novos: não há uma forma simples de os registar nem de ver a evolução ao longo do tempo.",
       },
       role: {
-        en: "I designed the relational schema (users, habits, logs and their relations) and the Sequelize models, built the REST API routes in Express with input validation and error handling, and wired the Vue front-end to the API, including the progress charts.",
-        pt: "Desenhei o esquema relacional (utilizadores, hábitos, registos e as suas relações) e os modelos Sequelize, desenvolvi as rotas da API REST em Express com validação de dados e tratamento de erros, e liguei o front-end em Vue à API, incluindo os gráficos de progresso.",
+        en: "I wrote the first Sequelize models for users, habits, tasks and logs (MySQL), built the password-reset flow over WebSockets (expiring JWT reset tokens, bcrypt hashing and reset emails), and wrote most of the Pinia user and habit stores that connect the Vue views to the REST API.",
+        pt: "Escrevi os primeiros modelos Sequelize para utilizadores, hábitos, tarefas e registos (MySQL), desenvolvi o fluxo de recuperação de palavra-passe por WebSockets (tokens JWT com validade, hash com bcrypt e emails de recuperação) e escrevi a maior parte das stores Pinia de utilizadores e hábitos que ligam as vistas Vue à API REST.",
       },
       techRoles: {
         "Node.js": { en: "Runtime for the REST API", pt: "Ambiente de execução da API REST" },
         Express: { en: "REST routes and server logic", pt: "Rotas REST e lógica de servidor" },
         Sequelize: { en: "Models over the MySQL schema", pt: "Modelos sobre o esquema MySQL" },
         MySQL: { en: "Relational database", pt: "Base de dados relacional" },
-        Python: { en: "Seed generator for realistic test data (written by a teammate)", pt: "Gerador de dados de teste realistas (feito por um colega)" },
+        JWT: { en: "Expiring tokens for the password-reset flow", pt: "Tokens com validade para a recuperação de palavra-passe" },
         "Vue 3": { en: "Front-end with charts and avatar decorations", pt: "Front-end com gráficos e decorações de avatar" },
+        Pinia: { en: "State stores for users and habits", pt: "Stores de estado para utilizadores e hábitos" },
       },
       architecture: [
         { name: "Vue 3 front-end", note: "charts · avatars" },
-        { name: "Express REST API", note: "Node.js", main: true },
+        { name: "Express REST API", note: "Node.js" },
         { name: "Sequelize models", note: "ORM" },
         { name: "MySQL", note: "schema" },
       ],
-      architectureNote: {
-        en: "+ Python generator → seeds the MySQL database with realistic data",
-        pt: "+ Gerador em Python → preenche a base de dados MySQL com dados realistas",
-      },
       highlights: [
         { title: { en: "Charts", pt: "Gráficos" }, text: { en: "Habit progress shown with charts in the Vue front-end.", pt: "O progresso dos hábitos é mostrado com gráficos no front-end em Vue." } },
         { title: { en: "Avatar decorations", pt: "Decorações de avatar" }, text: { en: "Users customise their avatar with decorations.", pt: "Os utilizadores personalizam o avatar com decorações." } },
-        { title: { en: "Realistic seed data", pt: "Dados de teste realistas" }, text: { en: "A Python generator fills the database with realistic data.", pt: "Um gerador em Python preenche a base de dados com dados realistas." } },
+        { title: { en: "Password reset", pt: "Recuperação de palavra-passe" }, text: { en: "Expiring JWT reset tokens sent by email over WebSockets, with bcrypt-hashed passwords.", pt: "Tokens JWT de recuperação com validade, enviados por email através de WebSockets, com palavras-passe guardadas com hash bcrypt." } },
       ],
       learned: [
         {
-          title: { en: "Designing an API others depend on", pt: "Desenhar uma API de que outros dependem" },
+          title: { en: "Securing a flow end to end", pt: "Proteger um fluxo de ponta a ponta" },
           text: {
-            en: "Clear routes, consistent status codes and validated input mattered as much as the logic: my teammates built on the API, so every vague error cost the team time.",
-            pt: "Rotas claras, códigos de estado consistentes e dados validados contaram tanto como a lógica: os meus colegas trabalhavam sobre a API, por isso cada erro vago custava tempo à equipa.",
+            en: "Building the password-reset flow showed me security lives in the details: tokens that expire and only work for a reset, and passwords hashed with bcrypt. Reviewing it later, I found what I'd fix before shipping: the reply still differs when an account exists, and the token goes back to the client for testing.",
+            pt: "Desenvolver o fluxo de recuperação de palavra-passe mostrou-me que a segurança está nos detalhes: tokens que expiram e só servem para a recuperação, e palavras-passe guardadas com hash bcrypt. Ao revê-lo mais tarde, encontrei o que corrigiria antes de o pôr em produção: a resposta ainda muda quando a conta existe, e o token volta para o cliente para testes.",
           },
         },
         {
@@ -265,7 +268,7 @@ export const curatedProjects: Project[] = [
     title: "PAP – Information Panel",
     description: {
       en: "My final vocational project, built solo and graded 18/20: a dynamic information panel with a back-office to manage slides, the top bar and users with permission levels, login with hashed passwords, self-hosted on a Raspberry Pi with Apache2.",
-      pt: "O meu projeto final do curso profissional, feito individualmente e avaliado com 18/20: um painel informativo dinâmico com backoffice para gerir slides, a barra superior e utilizadores com níveis de permissão, login com palavras-passe cifradas (hash), alojado num Raspberry Pi com Apache2.",
+      pt: "O meu projeto final do curso profissional, feito individualmente e avaliado com 18/20: um painel informativo dinâmico com backoffice para gerir slides, a barra superior e utilizadores com níveis de permissão, login com palavras-passe guardadas com hash, alojado num Raspberry Pi com Apache2.",
     },
     icon: "fa-solid fa-display",
     tech: ["PHP", "MySQL", "Bootstrap", "jQuery", "Raspberry Pi", "Apache"],
@@ -276,7 +279,7 @@ export const curatedProjects: Project[] = [
       team: { en: "Solo · final course project (18/20)", pt: "Individual · projeto final de curso (18/20)" },
       role: {
         en: "Everything: the MySQL schema, the PHP back-office, user management with permission levels, login with hashed passwords, and hosting it on a Raspberry Pi with Apache2.",
-        pt: "Tudo: o esquema MySQL, o backoffice em PHP, a gestão de utilizadores com níveis de permissão, o login com palavras-passe cifradas (hash) e o alojamento num Raspberry Pi com Apache2.",
+        pt: "Tudo: o esquema MySQL, o backoffice em PHP, a gestão de utilizadores com níveis de permissão, o login com palavras-passe guardadas com hash e o alojamento num Raspberry Pi com Apache2.",
       },
     },
   },
@@ -369,4 +372,9 @@ export const hiddenRepos = [
   "flutter",
   "nosql-databases-labs",
   "pw1-Modo",
+  // My stale fork of Modo (full name, so the team repo Miguyy/PII-Modo still feeds the Modo card)
+  "Manutex78/PII-Modo",
+  // Profile README and a domain test, not projects
+  "Manutex78",
+  "manuel.github.io",
 ];
