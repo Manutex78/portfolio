@@ -1,0 +1,21 @@
+# Local PostgreSQL for the API. Start: docker compose up -d   Stop: docker compose down
+# Same major version as Supabase, so local and production behave the same.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: portfolio
+      POSTGRES_PASSWORD: portfolio      # local only; production uses Supabase
+      POSTGRES_DB: portfolio
+    ports:
+      - "5433:5432"  # 5433 on the host: a native Postgres may already use 5432
+    volumes:
+      - pgdata:/var/lib/postgresql/data  # data survives restarts
+      - ./backend/docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U portfolio"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
