@@ -199,7 +199,7 @@ section:focus, main:focus { outline: none; }
 }
 .nav a:hover, .nav a.active { color: var(--text); }
 
-/* An gold rule under the active link; slides between links */
+/* A gold rule under the active link; slides between links */
 .nav-indicator {
   position: absolute;
   left: 0;
@@ -738,6 +738,33 @@ section:focus, main:focus { outline: none; }
 }
 
 /* ---------- Responsive ---------- */
+/* The full nav needs ~1000px in Portuguese: below that the links move into a menu */
+@media (max-width: 1024px) {
+  .menu-btn { display: grid; }
+  .nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px 20px 14px;
+    /* Scrolls on short screens: the header is fixed, so the page can't */
+    max-height: calc(100svh - 100%);
+    overflow-y: auto;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.16s, visibility 0.16s;
+  }
+  .nav.open { visibility: visible; opacity: 1; }
+  .nav a { padding: 12px 12px; border-left: 3px solid transparent; }
+  /* In the dropdown the active link gets a gold edge instead of the sliding rule */
+  .nav-indicator { display: none; }
+  .nav a.active { border-left-color: var(--accent); }
+}
+
 @media (max-width: 900px) {
   .hero { grid-template-columns: 1fr; grid-template-rows: none; min-height: auto; gap: 44px; padding-block: 104px 40px; }
   .api-card { box-shadow: 8px 8px 0 var(--accent); margin: 0 8px 8px 0; }
@@ -751,28 +778,7 @@ section:focus, main:focus { outline: none; }
 }
 
 @media (max-width: 720px) {
-  .menu-btn { display: grid; }
   .site-header { height: 62px; }
-  .nav {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    gap: 0;
-    padding: 8px 20px 14px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 0.16s, visibility 0.16s;
-  }
-  .nav.open { visibility: visible; opacity: 1; }
-  .nav a { padding: 12px 12px; border-left: 3px solid transparent; }
-  /* In the dropdown the active link gets an gold edge instead of the sliding rule */
-  .nav-indicator { display: none; }
-  .nav a.active { border-left-color: var(--accent); }
-
   .facts { grid-template-columns: 1fr; }
   .mission { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
@@ -793,7 +799,7 @@ section:focus, main:focus { outline: none; }
   .footer-inner { padding-right: 0; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 540px) {
   .header-cv { display: none; }
   .nav .nav-cv { display: flex; color: var(--text); font-weight: 600; }
 }
