@@ -3,7 +3,6 @@
 // names that stay the same (tech, projects) are plain strings.
 
 import type { Localized, Text } from "../i18n/types";
-import type { Tech } from "./logos";
 
 export const FULL_NAME = "Manuel Teixeira";
 export const EMAIL = "manutex782006@gmail.com";
@@ -131,9 +130,15 @@ export const contact = {
   },
 };
 
+// A skill can only use a name listed here, so a typo is a type error
+type Tech =
+  | "Python" | "Node.js" | "Express" | "PHP" | "Sequelize" | "MySQL"
+  | "React" | "TypeScript" | "Vue 3" | "Pinia" | "Chart.js" | "Bootstrap"
+  | "JavaScript" | "HTML" | "CSS"
+  | "Git" | "GitHub" | "VS Code" | "Vite" | "npm";
+
 export interface SkillGroup {
   title: Text;
-  /** Names come from src/data/logos.ts, so a typo is a type error */
   items: Tech[];
   /** Projects where these skills show up */
   usedIn?: Text[];
@@ -255,8 +260,6 @@ export interface Project {
   /** Shown instead of the title, e.g. when the name is translated */
   name?: Text;
   description: Text;
-  /** The project's own logo, from /public (e.g. "/projects/modo.png") */
-  logo?: string;
   tech: string[];
   /** One of: fullstack, web, games, desktop, mobile, python */
   category: Category;
@@ -288,7 +291,6 @@ export const curatedProjects: Project[] = [
       en: "A sustainable habit tracker. I wrote the first Sequelize models for users, habits, tasks and logs (MySQL), the password reset (JWT, bcrypt, WebSockets) and most of the Pinia stores that connect the Vue views to the REST API. Team of three.",
       pt: "Um gestor de hábitos sustentáveis. Escrevi os primeiros modelos Sequelize para utilizadores, hábitos, tarefas e registos (MySQL), a recuperação da palavra-passe (JWT, bcrypt, WebSockets) e a maior parte das stores Pinia que ligam as vistas Vue à API REST. Equipa de três.",
     },
-    logo: "/projects/modo.png",
     tech: ["Node.js", "Express", "Sequelize", "MySQL", "JWT", "Vue 3", "Pinia"],
     category: "fullstack",
     featured: true,
@@ -382,7 +384,6 @@ export const curatedProjects: Project[] = [
       en: "A desktop game library manager inspired by Steam and Epic Games, with sign-up and login, role-based permissions, user and game management, comments and notifications stored in files. Built with Miguel Machado and Linda Glahy.",
       pt: "Um gestor de bibliotecas de jogos para desktop, inspirado na Steam e na Epic Games, com registo e login, permissões por nível de utilizador, gestão de utilizadores e jogos, comentários e notificações guardados em ficheiros. Desenvolvido com Miguel Machado e Linda Glahy.",
     },
-    logo: "/projects/gameon.png",
     tech: ["Python", "customtkinter", "Pillow"],
     category: "desktop",
     details: {
@@ -421,7 +422,6 @@ export const curatedProjects: Project[] = [
       en: "An educational game about recycling in which the player launches waste from a cannon into the correct bin: paper, glass, plastic or batteries. It can be controlled with the keyboard or with hand gestures tracked through the webcam. Built with Miguel Machado.",
       pt: "Um jogo educativo sobre reciclagem em que o jogador lança resíduos de um canhão para o ecoponto correto: papel, vidro, plástico ou pilhas. Pode ser controlado com o teclado ou com gestos das mãos detetados pela webcam. Desenvolvido com Miguel Machado.",
     },
-    logo: "/projects/binblast.png",
     tech: ["JavaScript", "Canvas", "ML5.js", "Bootstrap"],
     category: "games",
   },
@@ -432,7 +432,6 @@ export const curatedProjects: Project[] = [
       en: "A website that helps students choose a Portuguese university, with universities browsable by region, a national ranking for comparison and a vocational test. Group project.",
       pt: "Um site que ajuda os estudantes a escolher uma universidade portuguesa, com universidades organizadas por região, um ranking nacional para comparação e um teste vocacional. Projeto de grupo.",
     },
-    logo: "/projects/campus-compass.png",
     tech: ["HTML", "CSS", "JavaScript"],
     category: "web",
     year: "2024/25",
