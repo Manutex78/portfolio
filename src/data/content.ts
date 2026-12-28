@@ -255,7 +255,7 @@ export interface ProjectDetails {
 }
 
 export interface Project {
-  /** Also makes the page address: "Campus Compass" is at /work/campus-compass */
+  /** Also makes the page address: "3D Snowman" is at /work/3d-snowman */
   title: string;
   /** Shown instead of the title, e.g. when the name is translated */
   name?: Text;
@@ -424,17 +424,6 @@ export const curatedProjects: Project[] = [
     },
     tech: ["JavaScript", "Canvas", "ML5.js", "Bootstrap"],
     category: "games",
-  },
-  {
-    repo: "GrupoMML/Campus-Compass",
-    title: "Campus Compass",
-    description: {
-      en: "A website that helps students choose a Portuguese university, with universities browsable by region, a national ranking for comparison and a vocational test. Group project.",
-      pt: "Um site que ajuda os estudantes a escolher uma universidade portuguesa, com universidades organizadas por região, um ranking nacional para comparação e um teste vocacional. Projeto de grupo.",
-    },
-    tech: ["HTML", "CSS", "JavaScript"],
-    category: "web",
-    year: "2024/25",
   },
   {
     repo: "snowman-cg",
