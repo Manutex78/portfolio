@@ -54,8 +54,8 @@ function Skills() {
         {t("skills.title")}
       </h2>
       <ul className="ledger skills">
-        {skills.map(({ title, icon, items, usedIn }) => (
-          <li key={icon}>
+        {skills.map(({ title, items, usedIn }) => (
+          <li key={items.join()}>
             <h3>{l(title)}</h3>
             <div>
               <p className="skill-items">{items.join(", ")}</p>

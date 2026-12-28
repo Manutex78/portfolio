@@ -5,7 +5,6 @@
 import type { Localized, Text } from "../i18n/types";
 import type { Tech } from "./logos";
 
-export const NAME = "Manuel";
 export const FULL_NAME = "Manuel Teixeira";
 export const EMAIL = "manutex782006@gmail.com";
 
@@ -29,16 +28,6 @@ export const PHOTO = "/photo.jpg";
 // is hidden while this is null
 // Source HTML lives in /cv; re-render the PDFs after editing it (see .claude/HANDOFF.md)
 export const CV_URL: Localized | null = { en: "/cv/manuel-teixeira-cv-en.pdf", pt: "/cv/manuel-teixeira-cv-pt.pdf" };
-
-// The contact section shows the current time here, so people know when you're awake
-export const TIME_ZONE = "Europe/Lisbon";
-
-// Shown above the name in the hero and in the About facts; set to null to hide it
-export const AVAILABILITY: Localized | null = {
-  // U+2011 non-breaking hyphens keep "full-stack" on one line
-  en: "Open to a full‑stack curricular internship from Feb 2027 (Python · React)",
-  pt: "Disponível para estágio curricular full‑stack a partir de fev. 2027 (Python · React)",
-};
 
 // The home page's own copy. The project cards link to projects below by title.
 export const home = {
@@ -144,8 +133,6 @@ export const contact = {
 
 export interface SkillGroup {
   title: Text;
-  /** Not shown; kept as a stable id for the group */
-  icon: string;
   /** Names come from src/data/logos.ts, so a typo is a type error */
   items: Tech[];
   /** Projects where these skills show up */
@@ -159,31 +146,24 @@ export interface SkillGroup {
 export const skills: SkillGroup[] = [
   {
     title: { en: "Back-end and data", pt: "Back-end e dados" },
-    icon: "fa-solid fa-server",
     items: ["Python", "Node.js", "Express", "PHP", "Sequelize", "MySQL"],
     usedIn: ["Modo", { en: "Information Panel", pt: "Painel Informativo" }, "GameON!"],
     main: true,
   },
   {
     title: "Front-end",
-    icon: "fa-solid fa-layer-group",
     items: ["React", "TypeScript", "Vue 3", "Pinia", "Chart.js", "Bootstrap"],
     usedIn: ["Portfolio", "Modo"],
   },
   {
     title: { en: "Languages", pt: "Linguagens" },
-    icon: "fa-solid fa-code",
     items: ["Python", "JavaScript", "TypeScript", "HTML", "CSS"],
   },
   {
     title: { en: "Tools", pt: "Ferramentas" },
-    icon: "fa-solid fa-screwdriver-wrench",
     items: ["Git", "GitHub", "VS Code", "Vite", "npm"],
   },
 ];
-
-// The hero's "Main stack" row and the "stack" field of the API card: what you most want to be hired for
-export const HERO_STACK: Tech[] = ["Python", "React", "TypeScript", "Node.js", "Express", "MySQL"];
 
 export interface Mission {
   start: number;
@@ -257,13 +237,10 @@ export interface ProjectDetails {
   role?: Text;
   /** The same as a list; shown instead of `role` */
   parts?: { title: Text; text: Text }[];
-  /** What each technology does here, by tech name (names from `tech`) */
-  techRoles?: Record<string, Text>;
   /** The pieces of the system in order, from the user down; `main` marks the centrepiece */
   architecture?: { name: string; note?: Text; main?: boolean }[];
   /** A line under the architecture strip */
   architectureNote?: Text;
-  highlights?: { title: Text; text: Text }[];
   /** Image files in /public, e.g. "/projects/modo-1.png" */
   screenshots?: string[];
   /** Show the live site in an embedded frame (only for sites that allow being embedded) */
@@ -278,8 +255,6 @@ export interface Project {
   /** Shown instead of the title, e.g. when the name is translated */
   name?: Text;
   description: Text;
-  /** Font Awesome icon, used when there's no logo */
-  icon: string;
   /** The project's own logo, from /public (e.g. "/projects/modo.png") */
   logo?: string;
   tech: string[];
@@ -313,7 +288,6 @@ export const curatedProjects: Project[] = [
       en: "A sustainable habit tracker. I wrote the first Sequelize models for users, habits, tasks and logs (MySQL), the password reset (JWT, bcrypt, WebSockets) and most of the Pinia stores that connect the Vue views to the REST API. Team of three.",
       pt: "Um gestor de hábitos sustentáveis. Escrevi os primeiros modelos Sequelize para utilizadores, hábitos, tarefas e registos (MySQL), a recuperação da palavra-passe (JWT, bcrypt, WebSockets) e a maior parte das stores Pinia que ligam as vistas Vue à API REST. Equipa de três.",
     },
-    icon: "fa-solid fa-seedling",
     logo: "/projects/modo.png",
     tech: ["Node.js", "Express", "Sequelize", "MySQL", "JWT", "Vue 3", "Pinia"],
     category: "fullstack",
@@ -352,15 +326,6 @@ export const curatedProjects: Project[] = [
           },
         },
       ],
-      techRoles: {
-        "Node.js": { en: "Runtime for the REST API", pt: "Ambiente de execução da API REST" },
-        Express: { en: "REST routes and server logic", pt: "Rotas REST e lógica de servidor" },
-        Sequelize: { en: "Models over the MySQL schema", pt: "Modelos sobre o esquema MySQL" },
-        MySQL: { en: "Relational database", pt: "Base de dados relacional" },
-        JWT: { en: "Expiring tokens for the password-reset flow", pt: "Tokens com validade para a recuperação de palavra-passe" },
-        "Vue 3": { en: "Front-end with charts and avatar decorations", pt: "Front-end com gráficos e decorações de avatar" },
-        Pinia: { en: "State stores for users and habits", pt: "Stores de estado para utilizadores e hábitos" },
-      },
       architecture: [
         {
           name: "Vue 3",
@@ -372,11 +337,6 @@ export const curatedProjects: Project[] = [
         { name: "Express + Node.js", note: { en: "REST routes and server logic", pt: "Rotas REST e lógica de servidor" } },
         { name: "Sequelize", note: { en: "Models over the MySQL schema", pt: "Modelos sobre o esquema MySQL" } },
         { name: "MySQL", note: { en: "Relational database", pt: "Base de dados relacional" } },
-      ],
-      highlights: [
-        { title: { en: "Charts", pt: "Gráficos" }, text: { en: "Habit progress appears in charts on the Vue front-end.", pt: "O progresso dos hábitos aparece em gráficos no front-end em Vue." } },
-        { title: { en: "Avatar decorations", pt: "Decorações de avatar" }, text: { en: "Users customise their avatar with decorations.", pt: "Os utilizadores personalizam o avatar com decorações." } },
-        { title: { en: "Password reset", pt: "Recuperação de palavra-passe" }, text: { en: "Expiring JWT reset tokens sent by email over WebSockets, with bcrypt-hashed passwords.", pt: "Tokens JWT de recuperação com validade, enviados por email através de WebSockets, com palavras-passe guardadas com hash bcrypt." } },
       ],
       learned: [
         {
@@ -403,7 +363,6 @@ export const curatedProjects: Project[] = [
       en: "The final project of my vocational course, built solo and graded 18/20. It is an information panel with a back-office to manage the slides, the top bar and the users, who have permission levels and hashed passwords. I hosted it on a Raspberry Pi with Apache2.",
       pt: "O projeto final do meu curso profissional, que fiz sozinho e teve 18 valores. É um painel informativo com backoffice para gerir os slides, a barra superior e os utilizadores, que têm níveis de permissão e palavras-passe guardadas com hash. Alojei-o num Raspberry Pi com Apache2.",
     },
-    icon: "fa-solid fa-display",
     tech: ["PHP", "MySQL", "Bootstrap", "jQuery", "Raspberry Pi", "Apache"],
     category: "fullstack",
     year: "2023/24",
@@ -423,7 +382,6 @@ export const curatedProjects: Project[] = [
       en: "A desktop game library manager inspired by Steam and Epic Games, with sign-up and login, role-based permissions, user and game management, comments and notifications stored in files. Built with Miguel Machado and Linda Glahy.",
       pt: "Um gestor de bibliotecas de jogos para desktop, inspirado na Steam e na Epic Games, com registo e login, permissões por nível de utilizador, gestão de utilizadores e jogos, comentários e notificações guardados em ficheiros. Desenvolvido com Miguel Machado e Linda Glahy.",
     },
-    icon: "fa-solid fa-gamepad",
     logo: "/projects/gameon.png",
     tech: ["Python", "customtkinter", "Pillow"],
     category: "desktop",
@@ -443,7 +401,6 @@ export const curatedProjects: Project[] = [
       en: "This site, in English and Portuguese, built with React and TypeScript. It fetches my public repositories from the GitHub API, caches them, adds the descriptions I wrote by hand and gives each project its own page.",
       pt: "Este site, em português e inglês, feito com React e TypeScript. Vai buscar os meus repositórios públicos à API do GitHub, guarda-os em cache, junta-lhes as descrições que escrevi à mão e dá a cada projeto a sua página.",
     },
-    icon: "fa-solid fa-user",
     tech: ["React", "TypeScript", "Vite", "GitHub API"],
     category: "web",
     featured: true,
@@ -464,7 +421,6 @@ export const curatedProjects: Project[] = [
       en: "An educational game about recycling in which the player launches waste from a cannon into the correct bin: paper, glass, plastic or batteries. It can be controlled with the keyboard or with hand gestures tracked through the webcam. Built with Miguel Machado.",
       pt: "Um jogo educativo sobre reciclagem em que o jogador lança resíduos de um canhão para o ecoponto correto: papel, vidro, plástico ou pilhas. Pode ser controlado com o teclado ou com gestos das mãos detetados pela webcam. Desenvolvido com Miguel Machado.",
     },
-    icon: "fa-solid fa-recycle",
     logo: "/projects/binblast.png",
     tech: ["JavaScript", "Canvas", "ML5.js", "Bootstrap"],
     category: "games",
@@ -476,7 +432,6 @@ export const curatedProjects: Project[] = [
       en: "A website that helps students choose a Portuguese university, with universities browsable by region, a national ranking for comparison and a vocational test. Group project.",
       pt: "Um site que ajuda os estudantes a escolher uma universidade portuguesa, com universidades organizadas por região, um ranking nacional para comparação e um teste vocacional. Projeto de grupo.",
     },
-    icon: "fa-solid fa-compass",
     logo: "/projects/campus-compass.png",
     tech: ["HTML", "CSS", "JavaScript"],
     category: "web",
@@ -489,7 +444,6 @@ export const curatedProjects: Project[] = [
       en: "An interactive 3D scene built with Three.js. Pressing M makes the snowman melt into a puddle as his hat falls, and Space throws snowballs. It includes falling snow, moving clouds and dynamic shadows.",
       pt: "Uma cena 3D interativa desenvolvida com Three.js. A tecla M faz o boneco de neve derreter numa poça enquanto o chapéu cai, e a barra de espaço lança bolas de neve. Inclui neve a cair, nuvens em movimento e sombras dinâmicas.",
     },
-    icon: "fa-solid fa-snowman",
     tech: ["Three.js", "JavaScript", "WebGL"],
     category: "games",
     year: "2025/26",
