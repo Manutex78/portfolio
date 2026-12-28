@@ -55,10 +55,21 @@ button {
   cursor: pointer;
 }
 
-/* currentColor stays visible on white, ink and cobalt blocks alike */
+/* The ring sits outside the element, so it takes the text colour of the block around it */
 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;
+}
+
+/* These have their own background, so their text colour would vanish into the block behind them */
+.button.accent:focus-visible,
+.filters button:focus-visible {
+  outline-color: var(--ink);
+}
+
+.button.solid:focus-visible,
+.button.dark:focus-visible {
+  outline-color: var(--paper);
 }
 
 main:focus {
@@ -974,7 +985,7 @@ main:focus {
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(32px);
+    transform: translateY(var(--rise, 32px));
   }
 }
 
@@ -1040,8 +1051,15 @@ main:focus {
     .lead,
     .next-project a,
     .talk {
+      --rise: 72px;
       animation: rise linear backwards;
       animation-timeline: view();
+      animation-range: entry 0px entry 30vh;
+    }
+
+    /* Close to the end of the page, where there may be too little scroll left for the longer range */
+    .next-project a,
+    .talk {
       animation-range: entry 0px entry 140px;
     }
   }

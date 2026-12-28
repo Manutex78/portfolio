@@ -72,8 +72,8 @@ export const home = {
     title: "GameON!",
     meta: { en: "Team of three", pt: "Equipa de três" },
     text: {
-      en: "A desktop game library inspired by Steam. I built the accounts, permissions, management screens, comments and notifications.",
-      pt: "Uma biblioteca de jogos para desktop inspirada na Steam. Fiz as contas, as permissões, os ecrãs de gestão, os comentários e as notificações.",
+      en: "A desktop game library inspired by Steam. I built the accounts, permissions, user and game management, comments and notifications.",
+      pt: "Uma biblioteca de jogos para desktop inspirada na Steam. Fiz as contas, as permissões, a gestão de utilizadores e jogos, os comentários e as notificações.",
     },
     tech: "Python, customtkinter, Pillow",
     built: [
