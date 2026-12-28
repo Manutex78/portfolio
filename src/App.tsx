@@ -1,91 +1,69 @@
-import { useEffect, useRef } from "react";
-import { About } from "./components/About";
-import { Contact } from "./components/Contact";
-import { FloatingActions } from "./components/FloatingActions";
+import { Suspense, useEffect } from "react";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
-import { Hero } from "./components/Hero";
-import { MissionLog } from "./components/MissionLog";
-import { ProjectPage } from "./components/ProjectPage";
-import { Projects } from "./components/Projects";
-import { SideNav } from "./components/SideNav";
-import { Skills } from "./components/Skills";
-import { curatedProjects, GITHUB_USER } from "./data/content";
-import { useGithubProjects } from "./hooks/useGithubProjects";
-import { useRoute } from "./hooks/useRoute";
-import { useSectionNav } from "./hooks/useSectionNav";
+import { FULL_NAME } from "./data/content";
 import { useI18n } from "./i18n/LanguageContext";
 import type { UIKey } from "./i18n/ui";
-import { NAV_OFFSET } from "./lib/scroll";
-import { projectSlug } from "./lib/projects";
+import { lazyPage } from "./lib/lazyPage";
+import { useRoute, type Route } from "./lib/router";
+import { Home } from "./pages/Home";
 
-const SECTIONS: { id: string; label: UIKey }[] = [
-  { id: "about", label: "nav.about" },
-  { id: "journey", label: "nav.journey" },
-  { id: "skills", label: "nav.skills" },
-  { id: "projects", label: "nav.projects" },
-  { id: "contact", label: "nav.contact" },
-];
-const SECTION_IDS = SECTIONS.map((s) => s.id);
+const Work = lazyPage(() => import("./pages/Work").then((m) => m.Work));
+const Project = lazyPage(() => import("./pages/Project").then((m) => m.Project));
+const About = lazyPage(() => import("./pages/About").then((m) => m.About));
+const Contact = lazyPage(() => import("./pages/Contact").then((m) => m.Contact));
+
+const PAGE_TITLE: Record<Exclude<Route["page"], "home" | "project">, UIKey> = {
+  work: "title.work",
+  about: "title.about",
+  contact: "title.contact",
+  notFound: "title.notFound",
+};
 
 export default function App() {
-  const activeId = useSectionNav(SECTION_IDS);
-  const github = useGithubProjects(GITHUB_USER, curatedProjects);
   const route = useRoute();
+  const { page } = route;
   const { t } = useI18n();
-  const wasProject = useRef(false);
+  const title = page === "home" || page === "project" ? null : t(PAGE_TITLE[page]);
 
-  const isProject = route.kind === "project";
-  const slug = isProject ? route.slug : "";
-
-  // Moving between the home page and a project's page: a project opens at its top; going back
-  // lands on the section named in the link (e.g. #projects), or at the top
   useEffect(() => {
-    if (isProject) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    } else {
-      const id = location.hash.slice(1);
-      const target = id ? document.getElementById(id) : null;
-      if (target) {
-        window.scrollTo({ top: id === "top" ? 0 : target.getBoundingClientRect().top + window.scrollY - NAV_OFFSET, behavior: "instant" });
-      } else if (wasProject.current) {
-        window.scrollTo({ top: 0, behavior: "instant" });
-      }
-    }
-    wasProject.current = isProject;
-  }, [isProject, slug]);
+    // A project page sets its own title, once it knows the project's name
+    if (page !== "project") document.title = title ? `${title} | ${FULL_NAME}` : t("meta.title");
+  }, [page, title, t]);
 
-  const list = github.projects;
-  const index = list.findIndex((p) => projectSlug(p) === slug);
+  // Once the first page is up, fetch the others so the next click opens at once
+  useEffect(() => {
+    for (const { preload } of [Work, Project, About, Contact]) preload();
+  }, []);
 
   return (
     <>
-      <a className="skip-link" href={isProject ? "#project-content" : "#about"}>
+      <a className="skip-link" href="#main">
         {t("skip")}
       </a>
-      <Header sections={SECTIONS} activeId={isProject ? null : activeId} />
-      {!isProject && <SideNav sections={SECTIONS} activeId={activeId} />}
-
-      {isProject ? (
-        <ProjectPage
-          project={list[index]}
-          prev={index > 0 ? list[index - 1] : undefined}
-          next={index >= 0 && index < list.length - 1 ? list[index + 1] : undefined}
-          status={github.status}
-        />
-      ) : (
-        <main id="top" tabIndex={-1}>
-          <Hero />
-          <About />
-          <MissionLog />
-          <Skills />
-          <Projects projects={github.projects} status={github.status} error={github.error} retry={github.retry} />
-          <Contact />
-        </main>
-      )}
-
-      <Footer sections={SECTIONS} />
-      <FloatingActions />
+      <Header page={page} />
+      {/* tabIndex lets the skip link and navigate() move focus here */}
+      <main id="main" tabIndex={-1}>
+        <Suspense fallback={<div className="page-loading" />}>
+          {page === "home" ? (
+            <Home />
+          ) : route.page === "project" ? (
+            <Project key={route.slug} slug={route.slug} />
+          ) : page === "work" ? (
+            <Work />
+          ) : page === "about" ? (
+            <About />
+          ) : page === "contact" ? (
+            <Contact />
+          ) : (
+            <section className="section">
+              <h1 className="title">{title}</h1>
+              <p className="body">{t("notFound.text")}</p>
+            </section>
+          )}
+        </Suspense>
+      </main>
+      <Footer short={page === "contact"} />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import type { Badge, Category, Project } from "../data/content";
+import { GITHUB_USER, type Badge, type Category, type Project } from "../data/content";
 
 export interface GithubRepo {
   name: string;
@@ -16,24 +16,11 @@ export interface GithubRepo {
 
 const LANGUAGE_CATEGORY: Record<string, Category> = { Dart: "mobile", Kotlin: "mobile", Swift: "mobile", Python: "python" };
 
-const LANGUAGE_ICON: Record<string, string> = {
-  Dart: "fa-solid fa-mobile-screen",
-  Python: "fa-brands fa-python",
-  TypeScript: "fa-solid fa-code",
-  JavaScript: "fa-brands fa-js",
-  HTML: "fa-brands fa-html5",
-  CSS: "fa-brands fa-css3-alt",
-  Java: "fa-brands fa-java",
-  Rust: "fa-brands fa-rust",
-  Shell: "fa-solid fa-terminal",
-};
-
 const prettyName = (name: string) => name.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
 function repoToProject(repo: GithubRepo): Project {
   const tech = [repo.language, ...(repo.topics ?? []).slice(0, 3)].filter((t): t is string => !!t);
   return {
-    icon: (repo.language && LANGUAGE_ICON[repo.language]) || "fa-solid fa-rocket",
     title: prettyName(repo.name),
     repo: repo.name,
     github: repo.html_url,
@@ -83,11 +70,13 @@ export async function fetchRepos(user: string, signal: AbortSignal, extra: strin
 const matchesRepo = (ref: string, r: GithubRepo) =>
   (ref.includes("/") ? r.full_name : r.name).toLowerCase() === ref.toLowerCase();
 
-// Keeps the hand-written copy of curated projects, but takes live links and stats from GitHub
-// Repos outside your account are named "owner/name", so they can link before GitHub answers
-export const withRepoLinks = (projects: Project[]): Project[] =>
-  projects.map((p) => ({ ...p, github: p.github ?? (p.repo?.includes("/") ? `https://github.com/${p.repo}` : undefined) }));
+const repoUrl = (repo: string) => `https://github.com/${repo.includes("/") ? repo : `${GITHUB_USER}/${repo}`}`;
 
+// Repos can link before GitHub answers, or when it refuses to
+export const withRepoLinks = (projects: Project[]): Project[] =>
+  projects.map((p) => ({ ...p, github: p.github ?? (p.repo && repoUrl(p.repo)) }));
+
+// Keeps the hand-written copy of curated projects, but takes live links and stats from GitHub
 export function mergeProjects(curated: Project[], repos: GithubRepo[], hidden: string[] = []): Project[] {
   const merged = withRepoLinks(curated);
   // Same rule as curated repos: "owner/name" hides exactly that repo, a bare name hides one of yours
@@ -106,27 +95,4 @@ export function mergeProjects(curated: Project[], repos: GithubRepo[], hidden: s
     }
   }
   return merged;
-}
-
-const UNITS: [Intl.RelativeTimeFormatUnit, number][] = [
-  ["year", 365 * 24 * 3600],
-  ["month", 30 * 24 * 3600],
-  ["week", 7 * 24 * 3600],
-  ["day", 24 * 3600],
-  ["hour", 3600],
-  ["minute", 60],
-];
-
-// One formatter per locale, built on first use: every project card calls timeAgo
-const formatters = new Map<string, Intl.RelativeTimeFormat>();
-
-export function timeAgo(iso: string, locale: string) {
-  let rtf = formatters.get(locale);
-  if (!rtf) formatters.set(locale, (rtf = new Intl.RelativeTimeFormat(locale, { numeric: "auto" })));
-  const seconds = (new Date(iso).getTime() - Date.now()) / 1000;
-  for (const [unit, size] of UNITS) {
-    // Truncate so 21 months reads "last year", not "2 years ago"
-    if (Math.abs(seconds) >= size) return rtf.format(Math.trunc(seconds / size), unit);
-  }
-  return rtf.format(0, "minute");
 }

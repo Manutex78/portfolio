@@ -1,29 +1,24 @@
-import { FULL_NAME, NAME } from "../data/content";
+import { EMAIL, FULL_NAME } from "../data/content";
 import { useI18n } from "../i18n/LanguageContext";
-import type { UIKey } from "../i18n/ui";
+import { ProfileLinks } from "./ProfileLinks";
 
-interface FooterProps {
-  sections: { id: string; label: UIKey }[];
-}
-
-// A quiet closing line: the contact panel above already carries the email and profile links
-export function Footer({ sections }: FooterProps) {
+// The cobalt block that closes every page: how to get in touch.
+// The Contact page already says all that, so there it's only the last line
+export function Footer({ short }: { short: boolean }) {
   const { t } = useI18n();
-
   return (
-    <footer className="site-footer">
-      <div className="container footer-inner">
-        <p>
-          © {new Date().getFullYear()} {FULL_NAME}
-        </p>
-        <nav className="footer-nav" aria-label={t("footer.nav")}>
-          {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`}>
-              {t(s.label)}
-            </a>
-          ))}
-        </nav>
-        <p>{t("footer.built", { name: NAME })}</p>
+    <footer className={short ? "site-footer short" : "site-footer"}>
+      {!short && (
+        <>
+          <h2 className="talk">{t("contact.talk")}</h2>
+          <a className="email" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+        </>
+      )}
+      <div className="footer-bar">
+        {!short && <ProfileLinks />}
+        <p>{FULL_NAME}, Porto</p>
       </div>
     </footer>
   );
