@@ -19,7 +19,7 @@ export function Skills() {
             <div className="skill-head">
               <h3>{l(title)}</h3>
               {main && <span className="tag tag--accent">{t("skills.main")}</span>}
-              {usedIn && <p className="skill-used">{t("skills.usedIn", { projects: listFormat.format(usedIn) })}</p>}
+              {usedIn && <p className="skill-used">{t("skills.usedIn", { projects: listFormat.format(usedIn.map(l)) })}</p>}
             </div>
             <ul className="tech-list">
               {items.map((tech) => (

@@ -108,14 +108,40 @@ export const home = {
   },
 } satisfies Record<string, unknown>;
 
+// The About page
+export const about = {
+  lead: {
+    en: "I'm in my third year of Web Technologies and Development at FMAD (UTP) and expect to finish in 2027.",
+    pt: "Estou no 3.º ano de Tecnologias e Desenvolvimento Web na FMAD (UTP) e conto acabar em 2027.",
+  },
+  text: [
+    {
+      en: "I started in IT with a three-year vocational course and an internship diagnosing and repairing hardware and software, where I learned to work through problems methodically. I learn best by building: most of my projects started as something I wanted to exist.",
+      pt: "Comecei na informática com um curso profissional de três anos e um estágio a diagnosticar e reparar hardware e software, onde aprendi a resolver problemas com método. Aprendo melhor a fazer: a maioria dos meus projetos começou por ser uma coisa que eu queria que existisse.",
+    },
+    {
+      en: "My strength is the back-end. For Modo I modelled data with Sequelize and MySQL and built the password reset with JWT tokens and bcrypt; for my final school project I built permission levels in PHP. On the front-end I work with React and TypeScript (this site), Vue and Pinia. I also write Python.",
+      pt: "O meu ponto forte é o back-end. No Modo modelei dados com Sequelize e MySQL e fiz a recuperação da palavra-passe com tokens JWT e bcrypt; no projeto final do curso profissional fiz os níveis de permissão em PHP. No front-end trabalho com React e TypeScript (este site), Vue e Pinia. Também programo em Python.",
+    },
+  ],
+  facts: [
+    {
+      label: { en: "Availability", pt: "Disponibilidade" },
+      value: { en: "Curricular internship from February 2027", pt: "Estágio curricular a partir de fevereiro de 2027" },
+    },
+    { label: { en: "Location", pt: "Localização" }, value: { en: "Porto, Portugal", pt: "Porto, Portugal" } },
+    { label: { en: "Languages", pt: "Idiomas" }, value: home.about.languages },
+  ],
+};
+
 export interface SkillGroup {
   title: Text;
   /** Not shown; kept as a stable id for the group */
   icon: string;
   /** Names come from src/data/logos.ts, so a typo is a type error */
   items: Tech[];
-  /** Projects (by title) where these skills show up */
-  usedIn?: string[];
+  /** Projects where these skills show up */
+  usedIn?: Text[];
   /** Shown first and highlighted: what you most want to be hired for */
   main?: boolean;
   learning?: boolean;
@@ -124,10 +150,10 @@ export interface SkillGroup {
 // Only what the projects below actually use: each group says where.
 export const skills: SkillGroup[] = [
   {
-    title: { en: "Back-end & data", pt: "Back-end e dados" },
+    title: { en: "Back-end and data", pt: "Back-end e dados" },
     icon: "fa-solid fa-server",
     items: ["Python", "Node.js", "Express", "PHP", "Sequelize", "MySQL"],
-    usedIn: ["Modo", "PAP", "GameON!"],
+    usedIn: ["Modo", { en: "Information Panel", pt: "Painel Informativo" }, "GameON!"],
     main: true,
   },
   {
@@ -176,7 +202,7 @@ export const missions: Mission[] = [
   {
     start: 2024,
     title: { en: "BSc in Web Technologies and Development", pt: "Licenciatura em Tecnologias e Desenvolvimento Web" },
-    org: { en: "FMAD (formerly ESMAD) · UTP", pt: "FMAD (antiga ESMAD) · UTP" },
+    org: { en: "FMAD (formerly ESMAD), UTP", pt: "FMAD (antiga ESMAD), UTP" },
     kind: "education",
     description: {
       en: "Expected 2027. Full-stack web development: REST APIs, relational and NoSQL databases, front-end frameworks and team projects.",

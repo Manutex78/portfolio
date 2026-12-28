@@ -25,6 +25,8 @@ const en = {
   "contact.talk": "Let's talk",
   "footer.cv": "CV (PDF)",
   "notFound.text": "This address doesn't match any page. The menu above has everything on the site.",
+  "load.error": "This page couldn't load",
+  "load.retry": "Try again",
   "wip.text": "This page is still being rebuilt.",
 
   "nav.label": "Main navigation",
@@ -66,7 +68,9 @@ const en = {
   "fact.speaksValue": "Portuguese (native) · English (B1)",
   "fact.status": "Availability",
 
-  "journey.title": "Experience & education",
+  "journey.title": "Experience and education",
+  "journey.since": "Since {start}",
+  "journey.period": "{start} to {end}",
   "journey.now": "Present",
   "journey.work": "Work",
   "journey.education": "Education",
@@ -190,6 +194,8 @@ const pt: Record<UIKey, string> = {
   "contact.talk": "Vamos falar",
   "footer.cv": "CV (PDF)",
   "notFound.text": "Este endereço não corresponde a nenhuma página. O menu acima tem tudo o que há no site.",
+  "load.error": "Não foi possível abrir esta página",
+  "load.retry": "Tentar novamente",
   "wip.text": "Esta página ainda está a ser refeita.",
 
   "nav.label": "Navegação principal",
@@ -232,6 +238,8 @@ const pt: Record<UIKey, string> = {
   "fact.status": "Disponibilidade",
 
   "journey.title": "Experiência e formação",
+  "journey.since": "Desde {start}",
+  "journey.period": "{start} a {end}",
   "journey.now": "Presente",
   "journey.work": "Trabalho",
   "journey.education": "Formação",

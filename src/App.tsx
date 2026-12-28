@@ -1,13 +1,16 @@
-import { useEffect } from "react";
+import { Suspense, useEffect } from "react";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { FULL_NAME } from "./data/content";
 import { useI18n } from "./i18n/LanguageContext";
 import type { UIKey } from "./i18n/ui";
+import { lazyPage } from "./lib/lazyPage";
 import { useRoute, type Route } from "./lib/router";
 import { Home } from "./pages/Home";
-import { Project } from "./pages/Project";
-import { Work } from "./pages/Work";
+
+const Work = lazyPage(() => import("./pages/Work").then((m) => m.Work));
+const Project = lazyPage(() => import("./pages/Project").then((m) => m.Project));
+const About = lazyPage(() => import("./pages/About").then((m) => m.About));
 
 const PAGE_TITLE: Record<Exclude<Route["page"], "home" | "project">, UIKey> = {
   work: "title.work",
@@ -27,6 +30,11 @@ export default function App() {
     if (page !== "project") document.title = title ? `${title} | ${FULL_NAME}` : t("meta.title");
   }, [page, title, t]);
 
+  // Once the first page is up, fetch the others so the next click opens at once
+  useEffect(() => {
+    for (const { preload } of [Work, Project, About]) preload();
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main">
@@ -35,18 +43,22 @@ export default function App() {
       <Header page={page} />
       {/* tabIndex lets the skip link and navigate() move focus here */}
       <main id="main" tabIndex={-1}>
-        {page === "home" ? (
-          <Home />
-        ) : route.page === "project" ? (
-          <Project key={route.slug} slug={route.slug} />
-        ) : page === "work" ? (
-          <Work />
-        ) : (
-          <section className="section">
-            <h1 className="title">{title}</h1>
-            <p className="body">{t(page === "notFound" ? "notFound.text" : "wip.text")}</p>
-          </section>
-        )}
+        <Suspense fallback={<div className="page-loading" />}>
+          {page === "home" ? (
+            <Home />
+          ) : route.page === "project" ? (
+            <Project key={route.slug} slug={route.slug} />
+          ) : page === "work" ? (
+            <Work />
+          ) : page === "about" ? (
+            <About />
+          ) : (
+            <section className="section">
+              <h1 className="title">{title}</h1>
+              <p className="body">{t(page === "notFound" ? "notFound.text" : "wip.text")}</p>
+            </section>
+          )}
+        </Suspense>
       </main>
       <Footer />
     </>
