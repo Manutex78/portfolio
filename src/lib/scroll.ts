@@ -5,9 +5,17 @@ const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2
 let frame = 0;
 let cancelCurrent: (() => void) | null = null;
 
-// Glides the page to y; any wheel/touch/key input from the user cancels it
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Glides the page to y; any wheel/touch/key input from the user cancels it.
+// With reduced motion it jumps straight there instead.
 export function animateScrollTo(y: number, onDone: () => void) {
   cancelCurrent?.();
+  if (prefersReducedMotion()) {
+    window.scrollTo({ top: y, behavior: "instant" });
+    onDone();
+    return;
+  }
   const startY = window.scrollY;
   const maxY = document.documentElement.scrollHeight - window.innerHeight;
   const distance = Math.max(0, Math.min(y, maxY)) - startY;

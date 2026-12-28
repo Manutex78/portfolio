@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { AVAILABILITY, FULL_NAME, skills } from "../data/content";
+import { AVAILABILITY, FULL_NAME, HERO_STACK } from "../data/content";
 import { SOCIALS } from "../data/socials";
 import { useLocalTime } from "../hooks/useClock";
 import { useI18n } from "../i18n/LanguageContext";
@@ -20,7 +20,7 @@ function ApiCard() {
   const profile: [string, JsonValue][] = [
     ["name", FULL_NAME],
     ["role", t("hero.role")],
-    ["stack", skills.find((s) => s.main)?.items ?? []],
+    ["stack", HERO_STACK],
     ["studying", t("fact.studyingValue")],
     ["location", "Portugal"],
     ["localTime", time],
@@ -74,7 +74,7 @@ function ApiCard() {
 
 export function Hero() {
   const { t, l } = useI18n();
-  const stack = skills.find((s) => s.main)?.items ?? [];
+  const stack = HERO_STACK;
 
   return (
     <section className="hero container" aria-labelledby="hero-title">
