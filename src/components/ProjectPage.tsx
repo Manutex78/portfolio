@@ -223,7 +223,7 @@ export function ProjectPage({ project: p, prev, next, status }: ProjectPageProps
             {d.architecture.map((step) => (
               <li key={step.name} className={`flow-step${step.main ? " flow-step--main invert" : ""}`}>
                 <strong>{step.name}</strong>
-                {step.note && <span>{step.note}</span>}
+                {step.note && <span>{l(step.note)}</span>}
               </li>
             ))}
           </ol>

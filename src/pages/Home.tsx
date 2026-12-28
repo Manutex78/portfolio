@@ -1,7 +1,7 @@
 import { Link } from "../components/Link";
 import { FULL_NAME, home, PHOTO } from "../data/content";
 import { useI18n } from "../i18n/LanguageContext";
-import { projectHref } from "../lib/projects";
+import { projectHref, projectTransition } from "../lib/projects";
 
 export function Home() {
   return (
@@ -61,7 +61,7 @@ function SelectedWork() {
       <div className="work-grid">
         <article className="card ink wide">
           <p className="meta">{l(modo.meta)}</p>
-          <h3>{modo.title}</h3>
+          <h3 style={projectTransition(modo)}>{modo.title}</h3>
           <p className="body">{l(modo.text)}</p>
           <p className="meta">{modo.tech}</p>
           <ul className="layers">
@@ -79,7 +79,7 @@ function SelectedWork() {
 
         <article className="card accent">
           <p className="meta">{l(panel.meta)}</p>
-          <h3>{l(panel.name)}</h3>
+          <h3 style={projectTransition(panel)}>{l(panel.name)}</h3>
           <p className="body">{l(panel.text)}</p>
           <p className="meta">{panel.tech}</p>
           <p className="grade">
@@ -92,7 +92,7 @@ function SelectedWork() {
 
         <article className="card panel">
           <p className="meta">{l(gameon.meta)}</p>
-          <h3>{gameon.title}</h3>
+          <h3 style={projectTransition(gameon)}>{gameon.title}</h3>
           <p className="body">{l(gameon.text)}</p>
           <p className="meta">{gameon.tech}</p>
           <ul className="built">

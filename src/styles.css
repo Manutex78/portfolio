@@ -92,6 +92,13 @@ main:focus {
   padding-block: clamp(40px, 5.5vw, 88px);
 }
 
+/* Colour runs edge to edge while the content keeps the page width */
+.bleed,
+.site-footer {
+  max-width: none;
+  padding-inline: max(var(--gutter), calc((100% - 1600px) / 2 + var(--gutter)));
+}
+
 .section-heading {
   display: flex;
   flex-wrap: wrap;
@@ -123,6 +130,7 @@ main:focus {
 }
 
 .text-link {
+  display: inline-block;
   padding-block: 9px;
   font-size: 1.125rem;
   font-weight: 700;
@@ -361,6 +369,171 @@ main:focus {
   }
 }
 
+/* ---------- Project ---------- */
+.project-header {
+  padding-block: clamp(20px, 3.4vw, 48px);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.project-header h1 {
+  width: fit-content;
+  margin: clamp(12px, 1.6vw, 24px) 0 clamp(16px, 2.2vw, 32px) -0.03em;
+  font-size: min(18.75rem, 27vw, calc((var(--page) - 2 * var(--gutter)) / (var(--letters) * 0.77)));
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.05em;
+}
+
+.project-subtitle {
+  max-width: 23em;
+  font-size: clamp(1.375rem, 1rem + 1.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: 0 32px;
+  margin: clamp(24px, 2.8vw, 40px) 0 0;
+}
+
+.facts > div {
+  position: relative;
+  padding-block: 14px;
+}
+
+/* The rule is its own box so it can be drawn from left to right */
+.facts > div::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: var(--muted-on-ink);
+  transform-origin: left;
+}
+
+.facts dt {
+  color: var(--muted-on-ink);
+  font-size: 1rem;
+}
+
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+
+.facts a {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.split {
+  display: grid;
+  gap: 20px 48px;
+  padding-block: clamp(36px, 5vw, 72px);
+}
+
+.split h2 {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.split h3,
+.lead {
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-weight: 500;
+}
+
+.items {
+  display: grid;
+  gap: 24px;
+}
+
+.items p {
+  color: var(--muted);
+}
+
+.panel .items p {
+  color: inherit;
+}
+
+.items.ruled {
+  gap: 0;
+}
+
+.items.ruled li,
+.stack li {
+  padding-block: 18px;
+  border-top: 2px solid var(--ink);
+}
+
+.stack li {
+  display: grid;
+  gap: 4px 24px;
+}
+
+.stack strong {
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  letter-spacing: -0.01em;
+}
+
+.bleed.panel {
+  background: var(--panel);
+}
+
+.next-project a {
+  display: block;
+  width: fit-content;
+  text-decoration: none;
+}
+
+.next-project span {
+  display: block;
+  font-weight: 500;
+}
+
+.next-project strong {
+  display: block;
+  width: fit-content;
+  overflow-wrap: anywhere;
+  font-size: clamp(2.75rem, 1.2rem + 6.4vw, 7rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  text-decoration: underline;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+}
+
+.next-project a:hover strong {
+  color: var(--accent);
+}
+
+@media (min-width: 860px) {
+  .split {
+    grid-template-columns: 1fr 2fr;
+  }
+
+  .stack li {
+    grid-template-columns: 260px 1fr;
+    align-items: baseline;
+  }
+}
+
 /* ---------- Home: hero ---------- */
 .hero {
   padding-block: 24px clamp(40px, 4vw, 56px);
@@ -570,7 +743,6 @@ main:focus {
 /* ---------- Footer ---------- */
 .site-footer {
   padding-block: clamp(48px, 6vw, 88px) 32px;
-  padding-inline: max(var(--gutter), calc((100% - 1600px) / 2 + var(--gutter)));
   background: var(--accent);
   color: var(--paper);
 }
@@ -620,6 +792,81 @@ main:focus {
   padding-block: 10px;
   font-weight: 700;
   text-underline-offset: 4px;
+}
+
+/* ---------- Motion ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Between pages the old page fades out while the clicked project's name moves to its new place */
+::view-transition-group(*) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The old page leaves first, so its text doesn't show through the new one */
+::view-transition-old(root) {
+  animation-duration: 0.12s;
+}
+
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+  animation-delay: 0.08s;
+}
+
+/* Screens only: on paper nothing scrolls, so text waiting to rise in would print blank */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .name span,
+  .hero-intro > *,
+  .page-lead,
+  .project-subtitle,
+  .facts > div {
+    animation: rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .facts > div::before {
+    animation: draw 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards;
+  }
+
+  .name span:nth-child(2),
+  .facts > div:nth-child(2) {
+    animation-delay: 0.08s;
+  }
+
+  .hero-intro > *,
+  .facts > div:nth-child(3) {
+    animation-delay: 0.16s;
+  }
+
+  .facts > div:nth-child(n + 4) {
+    animation-delay: 0.24s;
+  }
+
+  /* Tied to the scroll position, no JavaScript. Browsers without it show everything in place */
+  @supports (animation-timeline: view()) {
+    .card,
+    .about-teaser > *,
+    .project-row,
+    .split > h2,
+    .split li,
+    .lead,
+    .next-project a,
+    .talk {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0px entry 140px;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

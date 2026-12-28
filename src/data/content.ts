@@ -219,12 +219,14 @@ export interface ProjectDetails {
   team?: Text;
   /** Which problem it solves and for whom */
   problem?: Text;
-  /** What you built yourself */
+  /** What you built yourself, in one paragraph */
   role?: Text;
+  /** The same as a list; shown instead of `role` */
+  parts?: { title: Text; text: Text }[];
   /** What each technology does here, by tech name (names from `tech`) */
   techRoles?: Record<string, Text>;
-  /** The pieces of the system in order, left to right; `main` marks the centrepiece */
-  architecture?: { name: string; note?: string; main?: boolean }[];
+  /** The pieces of the system in order, from the user down; `main` marks the centrepiece */
+  architecture?: { name: string; note?: Text; main?: boolean }[];
   /** A line under the architecture strip */
   architectureNote?: Text;
   highlights?: { title: Text; text: Text }[];
@@ -293,10 +295,29 @@ export const curatedProjects: Project[] = [
         en: "People who want to live more sustainably rarely keep new habits: there's no easy way to log them or see progress over time.",
         pt: "Quem quer viver de forma mais sustentável raramente mantém hábitos novos: não há uma forma simples de os registar nem de ver a evolução ao longo do tempo.",
       },
-      role: {
-        en: "I wrote the first Sequelize models for users, habits, tasks and logs (MySQL). I also built the password reset over WebSockets, with expiring JWT tokens, bcrypt hashing and reset emails, and wrote most of the Pinia user and habit stores that connect the Vue views to the REST API.",
-        pt: "Escrevi os primeiros modelos Sequelize para utilizadores, hábitos, tarefas e registos (MySQL). Também fiz a recuperação da palavra-passe por WebSockets, com tokens JWT com validade, hash bcrypt e emails de recuperação, e escrevi a maior parte das stores Pinia de utilizadores e hábitos que ligam as vistas Vue à API REST.",
-      },
+      parts: [
+        {
+          title: { en: "Database models", pt: "Modelos da base de dados" },
+          text: {
+            en: "The first Sequelize models for users, habits, tasks and logs, on MySQL.",
+            pt: "Os primeiros modelos Sequelize para utilizadores, hábitos, tarefas e registos, em MySQL.",
+          },
+        },
+        {
+          title: { en: "Password reset", pt: "Recuperação da palavra-passe" },
+          text: {
+            en: "The flow over WebSockets, with expiring JWT tokens, bcrypt hashing and reset emails.",
+            pt: "O fluxo por WebSockets, com tokens JWT com validade, hash bcrypt e emails de recuperação.",
+          },
+        },
+        {
+          title: { en: "State stores", pt: "Stores de estado" },
+          text: {
+            en: "Most of the Pinia user and habit stores that connect the Vue views to the REST API.",
+            pt: "A maior parte das stores Pinia de utilizadores e hábitos que ligam as vistas Vue à API REST.",
+          },
+        },
+      ],
       techRoles: {
         "Node.js": { en: "Runtime for the REST API", pt: "Ambiente de execução da API REST" },
         Express: { en: "REST routes and server logic", pt: "Rotas REST e lógica de servidor" },
@@ -307,10 +328,16 @@ export const curatedProjects: Project[] = [
         Pinia: { en: "State stores for users and habits", pt: "Stores de estado para utilizadores e hábitos" },
       },
       architecture: [
-        { name: "Vue 3 front-end", note: "charts · avatars" },
-        { name: "Express REST API", note: "Node.js" },
-        { name: "Sequelize models", note: "ORM" },
-        { name: "MySQL", note: "schema" },
+        {
+          name: "Vue 3",
+          note: {
+            en: "Front-end with charts and avatar decorations; Pinia holds the state",
+            pt: "Front-end com gráficos e decorações de avatar; o estado fica no Pinia",
+          },
+        },
+        { name: "Express + Node.js", note: { en: "REST routes and server logic", pt: "Rotas REST e lógica de servidor" } },
+        { name: "Sequelize", note: { en: "Models over the MySQL schema", pt: "Modelos sobre o esquema MySQL" } },
+        { name: "MySQL", note: { en: "Relational database", pt: "Base de dados relacional" } },
       ],
       highlights: [
         { title: { en: "Charts", pt: "Gráficos" }, text: { en: "Habit progress appears in charts on the Vue front-end.", pt: "O progresso dos hábitos aparece em gráficos no front-end em Vue." } },
@@ -348,7 +375,7 @@ export const curatedProjects: Project[] = [
     year: "2023/24",
     details: {
       subtitle: { en: "A self-hosted information panel with a back-office.", pt: "Um painel informativo alojado localmente, com backoffice." },
-      team: { en: "Solo · final course project (18/20)", pt: "Individual · projeto final de curso (18/20)" },
+      team: { en: "Solo, final course project (18/20)", pt: "Individual, projeto final de curso (18/20)" },
       role: {
         en: "Everything: the MySQL schema, the PHP back-office, user management with permission levels, login with hashed passwords, and hosting it on a Raspberry Pi with Apache2.",
         pt: "Tudo: o esquema MySQL, o backoffice em PHP, a gestão de utilizadores com níveis de permissão, o login com palavras-passe guardadas com hash e o alojamento num Raspberry Pi com Apache2.",

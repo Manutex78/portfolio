@@ -3,7 +3,7 @@ import { Link } from "../components/Link";
 import { curatedProjects, GITHUB_USER, type Category, type Project } from "../data/content";
 import { useGithubProjects } from "../hooks/useGithubProjects";
 import { useI18n } from "../i18n/LanguageContext";
-import { projectHref, projectName } from "../lib/projects";
+import { projectHref, projectName, projectTransition } from "../lib/projects";
 
 export function Work() {
   const { t } = useI18n();
@@ -43,7 +43,7 @@ function ProjectRow({ project: p }: { project: Project }) {
   return (
     <li className="project-row">
       <div>
-        <h2>{name}</h2>
+        <h2 style={projectTransition(p)}>{name}</h2>
         <p className="meta">{[t(`category.${p.category}`), p.year].filter(Boolean).join(", ")}</p>
       </div>
       <div>

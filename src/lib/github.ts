@@ -1,4 +1,4 @@
-import type { Badge, Category, Project } from "../data/content";
+import { GITHUB_USER, type Badge, type Category, type Project } from "../data/content";
 
 export interface GithubRepo {
   name: string;
@@ -83,11 +83,13 @@ export async function fetchRepos(user: string, signal: AbortSignal, extra: strin
 const matchesRepo = (ref: string, r: GithubRepo) =>
   (ref.includes("/") ? r.full_name : r.name).toLowerCase() === ref.toLowerCase();
 
-// Keeps the hand-written copy of curated projects, but takes live links and stats from GitHub
-// Repos outside your account are named "owner/name", so they can link before GitHub answers
-export const withRepoLinks = (projects: Project[]): Project[] =>
-  projects.map((p) => ({ ...p, github: p.github ?? (p.repo?.includes("/") ? `https://github.com/${p.repo}` : undefined) }));
+const repoUrl = (repo: string) => `https://github.com/${repo.includes("/") ? repo : `${GITHUB_USER}/${repo}`}`;
 
+// Repos can link before GitHub answers, or when it refuses to
+export const withRepoLinks = (projects: Project[]): Project[] =>
+  projects.map((p) => ({ ...p, github: p.github ?? (p.repo && repoUrl(p.repo)) }));
+
+// Keeps the hand-written copy of curated projects, but takes live links and stats from GitHub
 export function mergeProjects(curated: Project[], repos: GithubRepo[], hidden: string[] = []): Project[] {
   const merged = withRepoLinks(curated);
   // Same rule as curated repos: "owner/name" hides exactly that repo, a bare name hides one of yours

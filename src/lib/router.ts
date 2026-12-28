@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { flushSync } from "react-dom";
 
 export type Route =
   | { page: "home" | "work" | "about" | "contact" | "notFound" }
@@ -27,9 +28,15 @@ export const useRoute = () => parseRoute(useSyncExternalStore(subscribe, () => l
 
 export function navigate(path: string) {
   history.pushState(null, "", path);
-  // pushState is silent, so tell useRoute ourselves
-  window.dispatchEvent(new PopStateEvent("popstate"));
-  window.scrollTo(0, 0);
-  // Keyboard and screen reader users continue from the new page, not from the old link
-  document.getElementById("main")?.focus({ preventScroll: true });
+  const update = () => {
+    // pushState is silent, so tell useRoute ourselves; flushSync has the new page ready before we scroll
+    flushSync(() => window.dispatchEvent(new PopStateEvent("popstate")));
+    window.scrollTo(0, 0);
+    // Keyboard and screen reader users continue from the new page, not from the old link
+    document.getElementById("main")?.focus({ preventScroll: true });
+  };
+  // Back and Forward skip the animation, so the browser can restore the scroll position itself
+  const animate = "startViewTransition" in document && !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (animate) document.startViewTransition(update);
+  else update();
 }

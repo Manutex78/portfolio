@@ -6,24 +6,26 @@ import { useI18n } from "./i18n/LanguageContext";
 import type { UIKey } from "./i18n/ui";
 import { useRoute, type Route } from "./lib/router";
 import { Home } from "./pages/Home";
+import { Project } from "./pages/Project";
 import { Work } from "./pages/Work";
 
-const PAGE_TITLE: Record<Exclude<Route["page"], "home">, UIKey> = {
+const PAGE_TITLE: Record<Exclude<Route["page"], "home" | "project">, UIKey> = {
   work: "title.work",
-  project: "title.work",
   about: "title.about",
   contact: "title.contact",
   notFound: "title.notFound",
 };
 
 export default function App() {
-  const { page } = useRoute();
+  const route = useRoute();
+  const { page } = route;
   const { t } = useI18n();
-  const title = page === "home" ? null : t(PAGE_TITLE[page]);
+  const title = page === "home" || page === "project" ? null : t(PAGE_TITLE[page]);
 
   useEffect(() => {
-    document.title = title ? `${title} | ${FULL_NAME}` : t("meta.title");
-  }, [title, t]);
+    // A project page sets its own title, once it knows the project's name
+    if (page !== "project") document.title = title ? `${title} | ${FULL_NAME}` : t("meta.title");
+  }, [page, title, t]);
 
   return (
     <>
@@ -33,8 +35,10 @@ export default function App() {
       <Header page={page} />
       {/* tabIndex lets the skip link and navigate() move focus here */}
       <main id="main" tabIndex={-1}>
-        {title === null ? (
+        {page === "home" ? (
           <Home />
+        ) : route.page === "project" ? (
+          <Project key={route.slug} slug={route.slug} />
         ) : page === "work" ? (
           <Work />
         ) : (
