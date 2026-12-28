@@ -29,10 +29,10 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Keep the document itself in the chosen language: screen readers, the tab title and search snippets
+  // Keep the document itself in the chosen language: screen readers and search snippets.
+  // The tab title depends on the page too, so App sets it
   useEffect(() => {
     document.documentElement.lang = LOCALE[lang];
-    document.title = ui[lang]["meta.title"];
     document.querySelector('meta[name="description"]')?.setAttribute("content", ui[lang]["meta.description"]);
   }, [lang]);
 

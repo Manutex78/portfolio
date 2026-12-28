@@ -1,129 +1,81 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CV_URL } from "../data/content";
 import { useI18n } from "../i18n/LanguageContext";
 import { LOCALE, type Lang } from "../i18n/types";
 import type { UIKey } from "../i18n/ui";
+import type { Route } from "../lib/router";
+import { Link } from "./Link";
+import { Logo } from "./Logo";
 
-interface HeaderProps {
-  sections: { id: string; label: UIKey }[];
-  activeId: string | null;
-}
+const PAGES: { href: string; label: UIKey; pages: Route["page"][] }[] = [
+  { href: "/work", label: "title.work", pages: ["work", "project"] },
+  { href: "/about", label: "title.about", pages: ["about"] },
+  { href: "/contact", label: "title.contact", pages: ["contact"] },
+];
 
-const LANGS: { code: Lang; label: string; name: string }[] = [
-  { code: "pt", label: "PT", name: "Português" },
-  { code: "en", label: "EN", name: "English" },
+const LANGS: { code: Lang; name: string }[] = [
+  { code: "en", name: "English" },
+  { code: "pt", name: "Português" },
 ];
 
 function LanguageSwitch() {
   const { lang, setLang, t } = useI18n();
   return (
     <div className="lang-switch" role="group" aria-label={t("header.language")}>
-      {LANGS.map(({ code, label, name }) => (
-        <button
-          key={code}
-          type="button"
-          lang={LOCALE[code]}
-          className={lang === code ? "active" : undefined}
-          aria-pressed={lang === code}
-          aria-label={name}
-          onClick={() => setLang(code)}
-        >
-          {label}
+      {LANGS.map(({ code, name }) => (
+        <button key={code} type="button" lang={LOCALE[code]} aria-pressed={lang === code} aria-label={name} onClick={() => setLang(code)}>
+          {code.toUpperCase()}
         </button>
       ))}
     </div>
   );
 }
 
-export function Header({ sections, activeId }: HeaderProps) {
+export function Header({ page }: { page: Route["page"] }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const { t, l, lang } = useI18n();
-  const cvHref = CV_URL ? l(CV_URL) : null;
-  const navRef = useRef<HTMLElement>(null);
-  const indicatorRef = useRef<HTMLSpanElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const { t, l } = useI18n();
+  const close = () => setMenuOpen(false);
 
-  // Slide the rule to the active link (labels change width with the language)
-  useLayoutEffect(() => {
-    const moveIndicator = () => {
-      const indicator = indicatorRef.current;
-      const link = navRef.current?.querySelector<HTMLAnchorElement>(`a[href="#${activeId}"]`);
-      if (!indicator) return;
-      indicator.classList.toggle("visible", !!link);
-      if (!link) return;
-      indicator.style.width = `${link.offsetWidth}px`;
-      indicator.style.transform = `translateX(${link.offsetLeft}px)`;
-    };
-    moveIndicator();
-    window.addEventListener("resize", moveIndicator);
-    document.fonts?.ready.then(moveIndicator);
-    return () => window.removeEventListener("resize", moveIndicator);
-  }, [activeId, lang]);
-
-  // The bar gets a bottom rule once the page has scrolled
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  // Close the mobile menu with Escape
+  // While the phone menu is open: Escape closes it and returns to the button,
+  // and widening the window past the phone layout closes it too
   useEffect(() => {
     if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    const wide = window.matchMedia("(min-width: 721px)");
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    wide.addEventListener("change", close);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", close);
+    };
   }, [menuOpen]);
 
   return (
-    <header className={`site-header${scrolled ? " scrolled" : ""}`}>
-      <a className="brand" href="#top">
-        <img src="logo-mark-dark.svg" alt="" width={40} height={40} />
-        <span>
-          manuel<span className="brand-dot">.</span>teixeira
-        </span>
-      </a>
-
-      <nav className={`nav${menuOpen ? " open" : ""}`} id="nav" ref={navRef} aria-label={t("nav.label")}>
-        {sections.map(({ id, label }) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            className={activeId === id ? "active" : undefined}
-            aria-current={activeId === id ? "true" : undefined}
-            onClick={() => setMenuOpen(false)}
-          >
+    <header className="site-header">
+      <Link className="brand" href="/" aria-label={t("header.home")} onClick={close}>
+        <Logo />
+      </Link>
+      <LanguageSwitch />
+      <button ref={menuButton} className="menu-button" type="button" aria-expanded={menuOpen} aria-controls="nav" onClick={() => setMenuOpen((o) => !o)}>
+        {t(menuOpen ? "header.close" : "header.menu")}
+      </button>
+      <nav id="nav" className={menuOpen ? "nav open" : "nav"} aria-label={t("nav.label")}>
+        {PAGES.map(({ href, label, pages }) => (
+          <Link key={href} href={href} aria-current={pages.includes(page) ? "page" : undefined} onClick={close}>
             {t(label)}
-          </a>
+          </Link>
         ))}
-        {/* On narrow phones the CV link moves into the menu (see .nav-cv / .header-cv) */}
-        {cvHref && (
-          <a className="nav-cv" href={cvHref} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>
+        {CV_URL && (
+          <a className="button" href={l(CV_URL)} target="_blank" rel="noopener noreferrer" onClick={close}>
             {t("header.cv")}
           </a>
         )}
-        <span className="nav-indicator" ref={indicatorRef} aria-hidden="true" />
       </nav>
-
-      <div className="header-actions">
-        {cvHref && (
-          <a className="btn btn-ghost btn-sm header-cv" href={cvHref} target="_blank" rel="noopener noreferrer">
-            {t("header.cv")}
-          </a>
-        )}
-        <LanguageSwitch />
-        <button
-          className="icon-btn menu-btn"
-          type="button"
-          aria-label={menuOpen ? t("header.menuClose") : t("header.menuOpen")}
-          aria-expanded={menuOpen}
-          aria-controls="nav"
-          onClick={() => setMenuOpen((o) => !o)}
-        >
-          <i className={`fa-solid ${menuOpen ? "fa-xmark" : "fa-bars"}`} aria-hidden="true" />
-        </button>
-      </div>
     </header>
   );
 }

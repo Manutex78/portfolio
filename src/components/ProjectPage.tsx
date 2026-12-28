@@ -196,7 +196,7 @@ export function ProjectPage({ project: p, prev, next, status }: ProjectPageProps
                 return (
                   <li key={tech}>
                     {tech in LOGOS ? (
-                      <img src={`logos/${LOGOS[tech as keyof typeof LOGOS]}.svg`} alt="" width={40} height={40} loading="lazy" />
+                      <img src={`/logos/${LOGOS[tech as keyof typeof LOGOS]}.svg`} alt="" width={40} height={40} loading="lazy" />
                     ) : (
                       <span className="tech-fallback" aria-hidden="true">
                         <i className="fa-solid fa-code" />

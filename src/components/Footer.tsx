@@ -1,29 +1,34 @@
-import { FULL_NAME, NAME } from "../data/content";
+import { CV_URL, EMAIL, FULL_NAME } from "../data/content";
+import { SOCIALS } from "../data/socials";
 import { useI18n } from "../i18n/LanguageContext";
-import type { UIKey } from "../i18n/ui";
 
-interface FooterProps {
-  sections: { id: string; label: UIKey }[];
-}
-
-// A quiet closing line: the contact panel above already carries the email and profile links
-export function Footer({ sections }: FooterProps) {
-  const { t } = useI18n();
-
+// The cobalt block that closes every page: how to get in touch
+export function Footer() {
+  const { t, l } = useI18n();
   return (
     <footer className="site-footer">
-      <div className="container footer-inner">
-        <p>
-          © {new Date().getFullYear()} {FULL_NAME}
-        </p>
-        <nav className="footer-nav" aria-label={t("footer.nav")}>
-          {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`}>
-              {t(s.label)}
-            </a>
+      <h2 className="talk">{t("contact.talk")}</h2>
+      <a className="email" href={`mailto:${EMAIL}`}>
+        {EMAIL}
+      </a>
+      <div className="footer-bar">
+        <ul>
+          {SOCIALS.map(({ label, href }) => (
+            <li key={label}>
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {label}
+              </a>
+            </li>
           ))}
-        </nav>
-        <p>{t("footer.built", { name: NAME })}</p>
+          {CV_URL && (
+            <li>
+              <a href={l(CV_URL)} target="_blank" rel="noopener noreferrer">
+                {t("footer.cv")}
+              </a>
+            </li>
+          )}
+        </ul>
+        <p>{FULL_NAME}, Porto</p>
       </div>
     </footer>
   );

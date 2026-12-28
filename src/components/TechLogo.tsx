@@ -5,7 +5,7 @@ import { LOGOS, type Tech } from "../data/logos";
 export function TechLogo({ tech }: { tech: Tech }) {
   return (
     <>
-      <img src={`logos/${LOGOS[tech]}.svg`} alt="" width={24} height={24} loading="lazy" />
+      <img src={`/logos/${LOGOS[tech]}.svg`} alt="" width={24} height={24} loading="lazy" />
       {tech}
     </>
   );
