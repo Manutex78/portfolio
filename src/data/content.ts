@@ -134,6 +134,14 @@ export const about = {
   ],
 };
 
+// The Contact page
+export const contact = {
+  lead: {
+    en: "I'm looking for a full-stack curricular internship from February 2027. If you have one open, write to me and I'll reply as soon as I can.",
+    pt: "Procuro um estágio curricular full-stack a partir de fevereiro de 2027. Se tiver uma vaga, escreva-me e respondo assim que puder.",
+  },
+};
+
 export interface SkillGroup {
   title: Text;
   /** Not shown; kept as a stable id for the group */

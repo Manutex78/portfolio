@@ -1,33 +1,23 @@
-import { CV_URL, EMAIL, FULL_NAME } from "../data/content";
-import { SOCIALS } from "../data/socials";
+import { EMAIL, FULL_NAME } from "../data/content";
 import { useI18n } from "../i18n/LanguageContext";
+import { ProfileLinks } from "./ProfileLinks";
 
-// The cobalt block that closes every page: how to get in touch
-export function Footer() {
-  const { t, l } = useI18n();
+// The cobalt block that closes every page: how to get in touch.
+// The Contact page already says all that, so there it's only the last line
+export function Footer({ short }: { short: boolean }) {
+  const { t } = useI18n();
   return (
-    <footer className="site-footer">
-      <h2 className="talk">{t("contact.talk")}</h2>
-      <a className="email" href={`mailto:${EMAIL}`}>
-        {EMAIL}
-      </a>
+    <footer className={short ? "site-footer short" : "site-footer"}>
+      {!short && (
+        <>
+          <h2 className="talk">{t("contact.talk")}</h2>
+          <a className="email" href={`mailto:${EMAIL}`}>
+            {EMAIL}
+          </a>
+        </>
+      )}
       <div className="footer-bar">
-        <ul>
-          {SOCIALS.map(({ label, href }) => (
-            <li key={label}>
-              <a href={href} target="_blank" rel="noopener noreferrer">
-                {label}
-              </a>
-            </li>
-          ))}
-          {CV_URL && (
-            <li>
-              <a href={l(CV_URL)} target="_blank" rel="noopener noreferrer">
-                {t("footer.cv")}
-              </a>
-            </li>
-          )}
-        </ul>
+        {!short && <ProfileLinks />}
         <p>{FULL_NAME}, Porto</p>
       </div>
     </footer>

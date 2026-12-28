@@ -27,7 +27,6 @@ const en = {
   "notFound.text": "This address doesn't match any page. The menu above has everything on the site.",
   "load.error": "This page couldn't load",
   "load.retry": "Try again",
-  "wip.text": "This page is still being rebuilt.",
 
   "nav.label": "Main navigation",
   "nav.about": "About",
@@ -129,6 +128,7 @@ const en = {
   "contact.message": "Message",
   "contact.messagePlaceholder": "What would you like to talk about?",
   "contact.send": "Open in your email app",
+  "contact.opened": "Your message should now be open in your email app. If nothing opened, write to {email}.",
   "contact.or": "or write directly:",
   "contact.subject": "Portfolio contact from {name}",
   "contact.copied": "Copied",
@@ -196,7 +196,6 @@ const pt: Record<UIKey, string> = {
   "notFound.text": "Este endereço não corresponde a nenhuma página. O menu acima tem tudo o que há no site.",
   "load.error": "Não foi possível abrir esta página",
   "load.retry": "Tentar novamente",
-  "wip.text": "Esta página ainda está a ser refeita.",
 
   "nav.label": "Navegação principal",
   "nav.about": "Sobre",
@@ -298,6 +297,7 @@ const pt: Record<UIKey, string> = {
   "contact.message": "Mensagem",
   "contact.messagePlaceholder": "Sobre o que gostaria de falar?",
   "contact.send": "Abrir na app de email",
+  "contact.opened": "A mensagem deve ter aberto na sua app de email. Se não abriu nada, escreva para {email}.",
   "contact.or": "ou escreva diretamente:",
   "contact.subject": "Contacto pelo portefólio de {name}",
   "contact.copied": "Copiado",

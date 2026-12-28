@@ -11,6 +11,7 @@ import { Home } from "./pages/Home";
 const Work = lazyPage(() => import("./pages/Work").then((m) => m.Work));
 const Project = lazyPage(() => import("./pages/Project").then((m) => m.Project));
 const About = lazyPage(() => import("./pages/About").then((m) => m.About));
+const Contact = lazyPage(() => import("./pages/Contact").then((m) => m.Contact));
 
 const PAGE_TITLE: Record<Exclude<Route["page"], "home" | "project">, UIKey> = {
   work: "title.work",
@@ -32,7 +33,7 @@ export default function App() {
 
   // Once the first page is up, fetch the others so the next click opens at once
   useEffect(() => {
-    for (const { preload } of [Work, Project, About]) preload();
+    for (const { preload } of [Work, Project, About, Contact]) preload();
   }, []);
 
   return (
@@ -52,15 +53,17 @@ export default function App() {
             <Work />
           ) : page === "about" ? (
             <About />
+          ) : page === "contact" ? (
+            <Contact />
           ) : (
             <section className="section">
               <h1 className="title">{title}</h1>
-              <p className="body">{t(page === "notFound" ? "notFound.text" : "wip.text")}</p>
+              <p className="body">{t("notFound.text")}</p>
             </section>
           )}
         </Suspense>
       </main>
-      <Footer />
+      <Footer short={page === "contact"} />
     </>
   );
 }
