@@ -6,6 +6,7 @@ import { useI18n } from "./i18n/LanguageContext";
 import type { UIKey } from "./i18n/ui";
 import { useRoute, type Route } from "./lib/router";
 import { Home } from "./pages/Home";
+import { Work } from "./pages/Work";
 
 const PAGE_TITLE: Record<Exclude<Route["page"], "home">, UIKey> = {
   work: "title.work",
@@ -34,6 +35,8 @@ export default function App() {
       <main id="main" tabIndex={-1}>
         {title === null ? (
           <Home />
+        ) : page === "work" ? (
+          <Work />
         ) : (
           <section className="section">
             <h1 className="title">{title}</h1>

@@ -123,7 +123,7 @@ main:focus {
 }
 
 .text-link {
-  padding-block: 8px;
+  padding-block: 9px;
   font-size: 1.125rem;
   font-weight: 700;
   text-underline-offset: 4px;
@@ -283,6 +283,81 @@ main:focus {
     background: var(--paper);
     border-color: var(--paper);
     color: var(--ink);
+  }
+}
+
+/* ---------- Page titles ---------- */
+.page-title {
+  font-size: clamp(3.5rem, 1.5rem + 12.2vw, 12.5rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.page-lead {
+  max-width: 34em;
+  margin-top: clamp(16px, 2vw, 28px);
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Work ---------- */
+.work {
+  padding-top: clamp(28px, 2.8vw, 40px);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-block: clamp(32px, 4.5vw, 64px) clamp(20px, 2.2vw, 32px);
+}
+
+.filters button {
+  min-height: 48px;
+  padding: 8px 18px;
+  border: 2px solid var(--ink);
+  font-size: 1rem;
+  font-weight: 700;
+  transition: background-color 0.15s;
+}
+
+.filters button:hover {
+  background: var(--panel);
+}
+
+.filters button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.project-row {
+  display: grid;
+  gap: 12px 48px;
+  padding-block: clamp(22px, 2.5vw, 36px);
+  border-top: 2px solid var(--ink);
+}
+
+.project-row > div {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 8px;
+}
+
+.project-row h2 {
+  overflow-wrap: anywhere; /* names of new GitHub repos can be any length */
+  font-size: clamp(2.375rem, 1.9rem + 2.1vw, 3.75rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+@media (min-width: 860px) {
+  .project-row {
+    grid-template-columns: 5fr 6.5fr;
   }
 }
 

@@ -1,5 +1,5 @@
 import { Link } from "../components/Link";
-import { curatedProjects, FULL_NAME, home, PHOTO } from "../data/content";
+import { FULL_NAME, home, PHOTO } from "../data/content";
 import { useI18n } from "../i18n/LanguageContext";
 import { projectHref } from "../lib/projects";
 
@@ -54,7 +54,7 @@ function SelectedWork() {
           {t("home.selected")}
         </h2>
         <Link className="text-link" href="/work">
-          {t("home.seeAll", { n: curatedProjects.length })}
+          {t("home.seeAll")}
         </Link>
       </div>
 

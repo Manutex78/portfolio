@@ -237,7 +237,10 @@ export interface ProjectDetails {
 }
 
 export interface Project {
+  /** Also makes the page address: "Campus Compass" is at /work/campus-compass */
   title: string;
+  /** Shown instead of the title, e.g. when the name is translated */
+  name?: Text;
   description: Text;
   /** Font Awesome icon, used when there's no logo */
   icon: string;
@@ -334,6 +337,7 @@ export const curatedProjects: Project[] = [
   },
   {
     title: "PAP: Information Panel",
+    name: { en: "Information Panel", pt: "Painel Informativo" },
     description: {
       en: "The final project of my vocational course, built solo and graded 18/20. It is an information panel with a back-office to manage the slides, the top bar and the users, who have permission levels and hashed passwords. I hosted it on a Raspberry Pi with Apache2.",
       pt: "O projeto final do meu curso profissional, que fiz sozinho e teve 18 valores. É um painel informativo com backoffice para gerir os slides, a barra superior e os utilizadores, que têm níveis de permissão e palavras-passe guardadas com hash. Alojei-o num Raspberry Pi com Apache2.",
