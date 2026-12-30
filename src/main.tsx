@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./styles.css";
 import App from "./App";
 import { LanguageProvider } from "./i18n/LanguageContext";
+import { loadInsights } from "./lib/insights";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -11,3 +12,5 @@ createRoot(document.getElementById("root")!).render(
     </LanguageProvider>
   </StrictMode>
 );
+
+loadInsights();
