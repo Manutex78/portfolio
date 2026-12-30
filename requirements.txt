@@ -1,4 +1,4 @@
-# Python dependencies for the API. Vercel installs these from the repo root.
+# Python dependencies for the API. Vercel installs these from the repo root when the API is online (see .vercelignore).
 # Pinned so local, CI and production run the same versions.
 # Dev-only tools live in backend/requirements-dev.txt.
 fastapi==0.165.2

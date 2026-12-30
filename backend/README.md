@@ -1,6 +1,6 @@
 # Portfolio API (back-office)
 
-FastAPI + SQLAlchemy 2 + PostgreSQL. It runs on Vercel as a Python function next to the React site.
+FastAPI + SQLAlchemy 2 + PostgreSQL. It is built to run on Vercel as a Python function next to the React site, but it is offline there until it has a production database: see `.vercelignore`.
 
 ## Layout
 
@@ -16,7 +16,7 @@ backend/
   alembic/           migrations (alembic/versions/)
   tests/             pytest; uses a separate test database
 docker-compose.yml   local Postgres 17 on port 5433
-vercel.json          routes /api/* to the function
+vercel.json          serves the React site; needs the /api route back when the API goes online
 ```
 
 ## First-time setup (Windows, PowerShell, from `backend/`)

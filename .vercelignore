@@ -1,0 +1,4 @@
+# The back-office API stays offline until it has a production database (no DATABASE_URL yet).
+# To put it back: set DATABASE_URL and ENVIRONMENT=production in Vercel, delete this file and restore "functions" and the /api rewrite in vercel.json (git show 5a607fa:vercel.json).
+/api
+/backend
